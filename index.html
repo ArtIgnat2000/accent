@@ -338,8 +338,8 @@
           <h1>Поймай ударение — <span class="accent">найди букву!</span></h1>
           <p class="hero-copy">Научись проверять безударную гласную двумя способами: <strong>изменить форму слова</strong> или найти <strong>однокоренное слово</strong>.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#rule">Начать расследование <span aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#mission"><span aria-hidden="true">🎮</span> Сразу к игре</a>
+            <a class="btn btn-primary" href="#case">Начать дело <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#rule">Сначала узнать правило</a>
           </div>
           <div class="hero-note"><b>✓</b> Два маршрута: экспедиция (30+ примеров) и лаборатория (цепочки доказательств)</div>
         </div>
@@ -364,6 +364,17 @@
           </div>
         </div>
       </div>
+    </section>
+    <section class="warmup" id="case">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Первое дело · примерно 5–7 минут</span><h2>Дело о пропавших буквах</h2><p class="section-sub">Робот нашёл пять слов со стёртыми буквами. Помоги ему: выбери проверку, посвети фонариком на ударную гласную и восстанови слово. Без спешки!</p></div></div>
+        <div class="quiz-card" id="caseCard">
+          <div id="caseIntro"><p>🔎 Каждое слово — маленькая улика. Ошибаться можно, а сложные слова вернутся для повторения.</p><button class="btn btn-primary" id="caseStart">Начать дело</button> <button class="btn btn-secondary" id="reviewStart" hidden>Повторить сложные слова</button><p id="reviewCount"></p></div>
+          <div id="casePlay" hidden><p id="caseCount"></p><div class="game-word" id="caseWord"></div><p id="casePrompt"></p><div class="game-options" id="caseOptions"></div><p class="game-feedback" id="caseFeedback" aria-live="polite"></p><button class="btn btn-secondary" id="caseHint">Подсказка</button> <button class="btn btn-primary" id="caseNext" hidden>Дальше →</button></div>
+        </div>
+      </div>
+    </section>
+
     <section class="routes-sec" id="routes">
       <div class="container">
         <div class="section-head" style="margin-bottom:20px">
@@ -382,7 +393,7 @@
             <div class="emo">🤖</div>
             <div><span class="tagline">Маршрут 2 · Лаборатория</span>
             <h3>Лаборатория доказательств</h3>
-            <p>Собирай цепочку сам: проверяющее слово → ударение → буква. Плюс станция «поймай ошибку робота» и экзамен с дипломом.</p>
+            <p>Собирай цепочку сам: проверяющее слово → ударение → буква. Плюс станция «поймай ошибку робота» и секретное дело с дипломом.</p>
             <a class="btn btn-secondary" href="#lab">В лабораторию →</a></div>
           </article>
         </div>
@@ -538,7 +549,7 @@
         </div>
 
         <div class="lab-card" id="finalCard">
-          <div class="lab-meta"><span id="finalCount">Слово 1 из 8</span><span>Экзамен лаборатории</span></div>
+          <div class="lab-meta"><span id="finalCount">Слово 1 из 8</span><span>Секретное дело лаборатории</span></div>
           <p class="game-prompt" style="text-align:center;margin:8px 0 2px">Цепочка короче: <b>проверяющее слово → буква</b></p>
           <div class="lab-word" id="finalWord"></div>
           <div class="game-options" id="finalOpts" style="margin-top:12px"></div>
@@ -547,7 +558,7 @@
         </div>
         <div class="lab-card" id="certCard" hidden>
           <div class="finish"><div class="finish-medal">🎓</div><h3>Диплом юного лингвиста</h3><p id="certText"></p><div class="finish-score" id="certStars"></div>
-          <div class="finish-actions"><button class="btn btn-primary" id="certAgain">Пройти экзамен ещё раз</button><a class="btn btn-secondary" href="#collection">Смотреть коллекцию слов</a></div></div>
+          <div class="finish-actions"><button class="btn btn-primary" id="certAgain">Пройти дело ещё раз</button><a class="btn btn-secondary" href="#collection">Смотреть коллекцию слов</a></div></div>
         </div>
       </div>
     </section>
@@ -595,7 +606,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, коллекция слов и достижения сохраняются на этом устройстве.<br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -714,7 +725,7 @@
     const levelNames = {1:'Остров подсказок',2:'Буквоград',3:'Две тропинки',4:'Финальная экспедиция'};
     let progress;
     try{ progress = JSON.parse(localStorage.getItem('vowelProgress')) || {}; }catch(e){progress={}}
-    progress.completed=progress.completed||[];progress.stars=progress.stars||0;progress.labStars=progress.labStars||0;progress.collected=progress.collected||{};progress.ach=progress.ach||[];
+    progress.completed=progress.completed||[];progress.stars=progress.stars||0;progress.labStars=progress.labStars||0;progress.collected=progress.collected||{};progress.ach=progress.ach||[];progress.review=Array.isArray(progress.review)?progress.review:[];
     let game={level:1,tasks:[],index:0,correct:0,answered:false};
 
     function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
@@ -763,7 +774,7 @@
     }
 
     function renderTask(){
-      game.answered=false;
+      game.answered=false;game.hadError=false;
       const total=game.tasks.length, task=game.tasks[game.index];
       $('#gameCount').textContent=`${game.index+1} / ${total}`;
       $('#meterFill').style.width=`${(game.index/total)*100}%`;
@@ -789,17 +800,17 @@
       if(kind==='letter'){correct=btn.dataset.value===task.letter;message=`${task.check} → пишем ${task.letter.toUpperCase()} (${task.method}).`}
       if(kind==='method'){correct=btn.dataset.value===task.answer;message=task.why}
       if(correct){
-        game.answered=true;game.correct++;
-        collectFromTask(kind,task);
+        game.answered=true;if(!game.hadError) game.correct++;
+        if(kind!=='method') collectFromTask(kind,task);
         btn.classList.add('correct');
         $$('.game-option,.letter-btn',$('#gameBody')).forEach(b=>b.disabled=true);
         $('#gameFeedback').className='game-feedback good';
         $('#gameFeedback').textContent='Верно! '+message;
         $('#nextTask').classList.add('show');
       } else {
-        btn.classList.add('wrong');btn.disabled=true;
+        game.hadError=true;if(task.word) recordReview(task.word);btn.classList.add('wrong');btn.disabled=true;
         $('#gameFeedback').className='game-feedback bad';
-        $('#gameFeedback').textContent='Почти! Эта подсказка не ставит нужную гласную под ударение. Попробуй ещё.';
+        $('#gameFeedback').textContent=kind==='clue'?'Найди родственное слово, где нужная гласная под ударением.':kind==='letter'?'Посмотри на ударную гласную в слове-проверке.':'Это то же слово в другой форме или новое родственное слово?';
       }
     }
 
@@ -817,7 +828,7 @@
       if(game.level===4)grant('route');
       updateProgress();
       $('#meterFill').style.width='100%';$('#gameCount').textContent='Готово!';
-      $('#gameBody').innerHTML=`<div class="finish"><div class="finish-medal">${game.level===4?'🏆':'⭐'}</div><h3>${game.level===4?'Экспедиция завершена!':'Остров пройден!'}</h3><p>${game.level===4?'Теперь ты умеешь находить проверочные слова двумя способами.':'Новый этап открыт. Идём дальше?'}</p><div class="finish-score">Верных ответов: ${game.correct} из ${total} · Награда: ${'★'.repeat(earned)}</div><div class="finish-actions"><button class="btn btn-primary" id="continueGame">${game.level<4?'На следующий остров →':'Сыграть финал ещё раз'}</button><button class="btn btn-secondary" id="replayGame">Повторить</button></div></div>`;
+      $('#gameBody').innerHTML=`<div class="finish"><div class="finish-medal">${game.level===4?'🏆':'⭐'}</div><h3>${game.level===4?'Экспедиция завершена!':'Остров пройден!'}</h3><p>${game.level===4?'Ты прошёл все задания. Можно потренироваться ещё!' :'Новый этап открыт. Идём дальше?'}</p><div class="finish-score">С первой попытки: ${game.correct} из ${total} · Награда: ${'★'.repeat(earned)}</div><div class="finish-actions"><button class="btn btn-primary" id="continueGame">${game.level<4?'На следующий остров →':'Сыграть финал ещё раз'}</button><button class="btn btn-secondary" id="replayGame">Повторить</button></div></div>`;
       confetti();
       $('#replayGame').addEventListener('click',()=>startGame(game.level));
       $('#continueGame').addEventListener('click',()=>startGame(game.level<4?game.level+1:4));
@@ -923,7 +934,7 @@ const FINAL=[
     const ACHS={
       chain1:{emo:'🔗',name:'Первое доказательство'},
       hunter:{emo:'🕵️',name:'Охотник за ошибками'},
-      exam:{emo:'🎓',name:'Экзамен: 8 из 8'},
+      exam:{emo:'🎓',name:'Секретное дело: 8 из 8'},
       route:{emo:'🏆',name:'Вся экспедиция'},
       coll:{emo:'📖',name:'Коллекционер: 10 слов'}
     };
@@ -1045,10 +1056,10 @@ const FINAL=[
       $('#robotSay').innerHTML='Робот понял ошибки и обещает проверять аккуратно! 🤖✅';
     });
 
-    let fi=0,fStage=0,fCorrect=0;
+    let fi=0,fStage=0,fCorrect=0,fHadError=false;
     const fin=shuffle([...FINAL]);
     function finRender(){
-      fStage=0;const t=fin[fi];
+      fStage=0;fHadError=false;const t=fin[fi];
       $('#finalCount').textContent='Слово '+(fi+1)+' из '+fin.length;
       $('#finalWord').innerHTML=wordHtml(t.w);
       $('#finalOpts').innerHTML=shuffle(t.opts).map(o=>`<button class="game-option" data-v="${o}">${o}</button>`).join('');
@@ -1063,15 +1074,15 @@ const FINAL=[
           $('#finalFb').textContent=t.check+' — ударение на '+stressedVowel(t.check).toUpperCase()+'. Впиши букву.';
           $('#finalOpts').innerHTML=shuffle([t.letter,...shuffle(['а','о','е','и','я'].filter(x=>x!==t.letter)).slice(0,2)]).map(o=>`<button class="letter-btn" data-l="${o}">${o.toUpperCase()}</button>`).join('');
         }else{
-          b.classList.add('wrong');b.disabled=true;$('#finalFb').className='game-feedback bad';$('#finalFb').textContent='Не то слово-проверка.';
+          fHadError=true;recordReview(t.w);b.classList.add('wrong');b.disabled=true;$('#finalFb').className='game-feedback bad';$('#finalFb').textContent='Не то слово-проверка.';
         }
       }else if(fStage===1){
         if(b.dataset.l===t.letter){
-          b.classList.add('correct');fStage=2;fCorrect++;$('#finalWord').innerHTML=wordHtml(t.w,t.letter);
+          b.classList.add('correct');fStage=2;if(!fHadError)fCorrect++;$('#finalWord').innerHTML=wordHtml(t.w,t.letter);
           collectWord(t.w.replace('_',t.letter),t.check,'лаборатория');
           $('#finalFb').className='game-feedback good';$('#finalFb').textContent=t.why;$('#finalNext').classList.add('show');
         }else{
-          b.classList.add('wrong');b.disabled=true;$('#finalFb').className='game-feedback bad';$('#finalFb').textContent='Сравни ударение ещё раз.';
+          fHadError=true;recordReview(t.w);b.classList.add('wrong');b.disabled=true;$('#finalFb').className='game-feedback bad';$('#finalFb').textContent='Сравни ударение ещё раз.';
         }
       }
     });
@@ -1084,16 +1095,86 @@ const FINAL=[
       if(fCorrect===8)grant('exam');
       updateProgress();
       $('#certCard').hidden=false;
-      $('#certStars').textContent='Верных ответов: '+fCorrect+' из '+fin.length+' · '+'★'.repeat(earned)+'☆'.repeat(3-earned);
-      $('#certText').textContent=earned===3?'Идеально: цепочки собираются автоматически!':earned===2?'Очень хорошо! Пересмотри звенья в лаборатории — и будет три звезды.':'Хорошее начало: пройди стол экспериментов и цепочки ещё раз.';
+      $('#certStars').textContent='Без ошибок: '+fCorrect+' из '+fin.length+' · '+'★'.repeat(earned)+'☆'.repeat(3-earned);
+      $('#certText').textContent=earned===3?'Все цепочки в этом деле собраны без ошибок!':earned===2?'Очень хорошо! Пересмотри звенья в лаборатории — и будет три звезды.':'Хорошее начало: пройди стол экспериментов и цепочки ещё раз.';
       $('#certCard').scrollIntoView({behavior:'smooth',block:'center'});
     });
     $('#certAgain').addEventListener('click',()=>{fi=0;fCorrect=0;$('#certCard').hidden=true;$('#finalCard').hidden=false;finRender();});
-    $('#chainSpeak').addEventListener('click',()=>{const t=chain[ci];if(t)speak(t.w.split('_').join('')+'. '+t.check);});
+    $('#chainSpeak').addEventListener('click',()=>{const t=chain[ci];if(t)speak('Проверочное слово: '+t.check);});
+    /* Короткое дело: очередь сложных слов хранит только идентификаторы заданий. */
+    const CASE_TASKS=[
+      {id:'voda',word:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й']},
+      {id:'les',word:'л_сно́й',letter:'е',check:'ле́с',opts:['леса́','лиса́','ле́с']},
+      {id:'zima',word:'з_ма́',letter:'и',check:'зи́мы',opts:['зимо́вка','зи́мы','земля́']},
+      {id:'more',word:'м_рско́й',letter:'о',check:'мо́ре',opts:['мо́ре','моря́к','марка']},
+      {id:'list',word:'л_сто́к',letter:'и',check:'ли́ст',opts:['лиса́','листва́','ли́ст']}
+    ];
+    function recordReview(word){
+      const task=CASE_TASKS.find(t=>t.word===word);
+      if(task&&!progress.review.includes(task.id)){progress.review.push(task.id);save();caseUpdateReview();}
+    }
+    let caseItems=[],caseIndex=0,caseStage=0,caseErrors=false,caseHintLevel=0,caseFirst=0,caseReview=false;
+    function caseUpdateReview(){
+      progress.review=progress.review.filter(id=>CASE_TASKS.some(t=>t.id===id));
+      $('#reviewStart').hidden=!progress.review.length;
+      $('#reviewCount').textContent=progress.review.length?'Ждут повторения: '+progress.review.length+'.':'';
+    }
+    function caseReset(){ $('#caseIntro').hidden=false;$('#casePlay').hidden=true;caseUpdateReview(); }
+    function caseBegin(review){
+      caseReview=review;caseItems=review?CASE_TASKS.filter(t=>progress.review.includes(t.id)):CASE_TASKS.slice();
+      if(!caseItems.length){caseReset();return;}
+      caseIndex=0;caseFirst=0;$('#caseIntro').hidden=true;$('#casePlay').hidden=false;caseRender();
+    }
+    function caseRender(){
+      const t=caseItems[caseIndex];caseStage=0;caseErrors=false;caseHintLevel=0;
+      $('#caseCount').textContent=(caseReview?'Повторение · ':'Дело · ')+(caseIndex+1)+' / '+caseItems.length;
+      $('#caseWord').textContent=t.word;$('#caseNext').hidden=true;$('#caseHint').hidden=false;
+      caseStageRender();
+    }
+    function caseStageRender(){
+      const t=caseItems[caseIndex];let choices;
+      if(caseStage===0){$('#casePrompt').textContent='Какое слово поможет проверить пропущенную гласную?';choices=shuffle(t.opts).map(v=>({v,label:v}));}
+      else if(caseStage===1){
+        $('#casePrompt').textContent='🔦 Посвети на ударную гласную в слове «'+t.check+'»: нажми на неё.';
+        const letters=Array.from(t.check.normalize('NFC')).filter(ch=>/[аеёиоуыэюяáéíóú]/i.test(ch) || 'а́е́и́о́у́ы́э́ю́я́'.normalize('NFC').includes(ch));
+        choices=letters.map((ch,i)=>({v:String(i),label:ch.normalize('NFD').replace(/\u0301/g,'').toUpperCase()}));
+      }else{$('#casePrompt').textContent='Какую букву вставим в слово?';choices=shuffle([t.letter,...shuffle(['а','о','е','и','я'].filter(v=>v!==t.letter)).slice(0,2)]).map(v=>({v,label:v.toUpperCase()}));}
+      $('#caseOptions').innerHTML=choices.map(c=>`<button class="game-option" data-value="${c.v}">${c.label}</button>`).join('');
+      $('#caseFeedback').textContent='';caseHintLevel=0;
+    }
+    $('#caseOptions').addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b || caseStage>2)return;const t=caseItems[caseIndex];
+      const vowels=Array.from(t.check.normalize('NFD')).filter((ch,i,a)=>/[аеёиоуыэюя]/i.test(ch));
+      const stressed=stressedVowel(t.check);const stressedIndex=vowels.indexOf(stressed);
+      const ok=caseStage===0?b.dataset.value===t.check:caseStage===1?+b.dataset.value===stressedIndex:b.dataset.value===t.letter;
+      if(!ok){caseErrors=true;if(!progress.review.includes(t.id))progress.review.push(t.id);save();b.disabled=true;b.classList.add('wrong');$('#caseFeedback').textContent=['Проверь: слово родственное и нужная гласная под ударением?','Произнеси проверочное слово и найди гласную под ударением.','Сравни с ударной гласной в проверочном слове.'][caseStage];return;}
+      if(caseStage<2){caseStage++;caseStageRender();return;}
+      if(!caseErrors)caseFirst++;
+      if(caseReview && !caseErrors)progress.review=progress.review.filter(id=>id!==t.id);
+      save();collectWord(t.word.replace('_',t.letter),t.check,'дело');caseStage=3;
+      $('#caseWord').textContent=t.word.replace('_',t.letter);$('#casePrompt').textContent='Улика найдена!';
+      $('#caseOptions').innerHTML='';$('#caseFeedback').textContent=t.word.replace('_',t.letter)+' → '+t.check+' → пишем '+t.letter.toUpperCase()+'.';
+      $('#caseHint').hidden=true;$('#caseNext').hidden=false;
+    });
+    $('#caseHint').addEventListener('click',()=>{
+      const t=caseItems[caseIndex];caseErrors=true;if(!progress.review.includes(t.id))progress.review.push(t.id);save();
+      const hints=[['Найди слово с тем же корнем и смыслом.','Нужная гласная должна быть под ударением: '+t.check+'.'],['Произнеси слово целиком. Какой слог звучит сильнее?','Ударная гласная: '+stressedVowel(t.check).toUpperCase()+'.'],['Вспомни, какую гласную выделил фонарик.','Вставь букву '+t.letter.toUpperCase()+'.']];
+      $('#caseFeedback').textContent=hints[caseStage][Math.min(caseHintLevel++,1)];
+    });
+    $('#caseNext').addEventListener('click',()=>{
+      caseIndex++;if(caseIndex<caseItems.length){caseRender();return;}
+      $('#casePlay').hidden=true;$('#caseIntro').hidden=false;caseUpdateReview();
+      $('#reviewCount').textContent='Дело завершено! Без ошибок и подсказок: '+caseFirst+' из '+caseItems.length+'. '+(progress.review.length?'Для повторения осталось слов: '+progress.review.length+'.':'Все улики раскрыты!');
+      $('#caseStart').textContent='Сыграть дело ещё раз';
+    });
+    $('#caseStart').addEventListener('click',()=>caseBegin(false));
+    $('#reviewStart').addEventListener('click',()=>caseBegin(true));
+    caseUpdateReview();
+
     chainRender();errRender();finRender();renderCollection();renderAch();
 
     $('#resetProgress').addEventListener('click',()=>{
-      if(confirm('Сбросить прогресс, звёзды, коллекцию и достижения?')){progress={completed:[],stars:0,labStars:0,collected:{},ach:[]};save();updateProgress();renderCollection();renderAch();$('#gameShell').classList.remove('active')}
+      if(confirm('Сбросить прогресс, звёзды, коллекцию и достижения?')){progress={completed:[],stars:0,labStars:0,collected:{},ach:[],review:[]};save();updateProgress();renderCollection();renderAch();caseReset();$('#gameShell').classList.remove('active')}
     });
   </script>
 
