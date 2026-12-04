@@ -61,3 +61,23 @@ test('laboratory final does not count corrected errors as independent', () => {
   assert.equal(w.eval('fCorrect'), 0);
   assert.equal(errors.length, 0);
 });
+test('release check distinguishes current, newer and unavailable versions', async () => {
+  const { w, d } = app();
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.0.0');
+  let url;
+  w.fetch = async (input, options) => {
+    url = input;
+    assert.equal(options.cache, 'no-store');
+    return { ok: true, json: async () => ({ version: '1.0.0' }) };
+  };
+  await w.checkRelease();
+  assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
+  assert.equal(url.pathname, '/version.json');
+  assert.ok(url.searchParams.has('check'));
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.0.1' }) });
+  await w.checkRelease();
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.0\.1/);
+  w.fetch = async () => { throw Error('offline'); };
+  await w.checkRelease();
+  assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
+});
