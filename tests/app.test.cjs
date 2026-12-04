@@ -1,0 +1,63 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+function app(storage) {
+  const errors = [];
+  const console = new VirtualConsole();
+  console.on('jsdomError', error => errors.push(error));
+  const dom = new JSDOM(html, { url: 'https://example.org/', runScripts: 'dangerously', virtualConsole: console,
+    beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; if (storage) w.localStorage.setItem('vowelProgress', storage); } });
+  return { w: dom.window, d: dom.window.document, errors };
+}
+function click(d, selector) { const el = d.querySelector(selector); assert.ok(el, selector); el.click(); }
+function answerCase(w, d) {
+  const task = w.eval('caseItems[caseIndex]');
+  click(d, `#caseOptions button[data-value="${task.check}"]`);
+  const i = w.eval("Array.from(caseItems[caseIndex].check.normalize('NFD')).filter(ch=>/[аеёиоуыэюя]/i.test(ch)).indexOf(stressedVowel(caseItems[caseIndex].check))");
+  click(d, `#caseOptions button[data-value="${i}"]`);
+  click(d, `#caseOptions button[data-value="${task.letter}"]`);
+  assert.equal(d.querySelector('#caseNext').hidden, false);
+  click(d, '#caseNext');
+}
+test('case tracks mistakes and hints, persists and clears review after independent success', () => {
+  const { w, d, errors } = app();
+  click(d, '#caseStart');
+  click(d, '#caseOptions button:not([data-value="во́ды"])');
+  answerCase(w, d);
+  click(d, '#caseHint');
+  answerCase(w, d);
+  for (let i = 0; i < 3; i++) answerCase(w, d);
+  assert.match(d.querySelector('#reviewCount').textContent, /3 из 5/);
+  assert.deepEqual(JSON.parse(w.localStorage.getItem('vowelProgress')).review, ['voda','les']);
+  const reload = app(w.localStorage.getItem('vowelProgress'));
+  assert.equal(reload.d.querySelector('#reviewStart').hidden, false);
+  click(reload.d, '#reviewStart');
+  answerCase(reload.w, reload.d); answerCase(reload.w, reload.d);
+  assert.deepEqual(JSON.parse(reload.w.localStorage.getItem('vowelProgress')).review, []);
+  assert.equal(reload.d.querySelector('#reviewStart').hidden, true);
+  assert.equal(errors.length, 0); assert.equal(reload.errors.length, 0);
+});
+test('third island accepts method answers and scores only first attempts', () => {
+  const { w, d, errors } = app();
+  w.startGame(3);
+  const answer = w.eval('game.tasks[game.index].answer');
+  click(d, `#gameBody button[data-value="${answer === 'form' ? 'root' : 'form'}"]`);
+  click(d, `#gameBody button[data-value="${answer}"]`);
+  assert.equal(w.eval('game.correct'), 0);
+  assert.ok(d.querySelector('#nextTask').classList.contains('show'));
+  for (let i=1;i<8;i++) { click(d, '#nextTask'); const a = w.eval('game.tasks[game.index].answer'); click(d, `#gameBody button[data-value="${a}"]`); }
+  click(d, '#nextTask');
+  assert.match(d.querySelector('#gameBody').textContent, /С первой попытки: 7 из 8/);
+  assert.equal(errors.length, 0);
+});
+test('laboratory final does not count corrected errors as independent', () => {
+  const { w, d, errors } = app();
+  const task = w.eval('fin[fi]');
+  const wrong = [...d.querySelectorAll('#finalOpts button')].find(b => b.dataset.v !== task.check);
+  wrong.click(); click(d, `#finalOpts button[data-v="${task.check}"]`);
+  click(d, `#finalOpts button[data-l="${task.letter}"]`);
+  assert.equal(w.eval('fCorrect'), 0);
+  assert.equal(errors.length, 0);
+});
