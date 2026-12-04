@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.12.0" />
+  <meta name="release-version" content="1.13.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -141,6 +141,15 @@
     .warmup-tip{display:flex;gap:11px;align-items:flex-start;margin-top:23px;color:var(--muted);font-size:14px}
     .warmup-tip span{font-size:21px}
     .warmup-pic{display:block;max-width:140px;max-height:110px;object-fit:contain;margin:8px auto 4px}
+    .warm-steps{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+    .warm-step{display:flex;gap:10px;align-items:flex-start;background:white;border:2px solid #bfd2f7;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:800;color:var(--ink);line-height:1.35}
+    .warm-step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue-soft);border:2px solid var(--ink);display:grid;place-items:center;font-size:13px;font-weight:900}
+    .warm-chain{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;background:var(--cream);border:2px dashed var(--yellow-dark);border-radius:14px;padding:10px 12px;margin:0 auto 14px;font-family:Georgia,serif;font-weight:900;font-size:18px;max-width:420px}
+    .warm-chain .arr{color:var(--coral);font-family:inherit}
+    .warm-chain .need{color:var(--muted);font-family:inherit;font-size:13px;font-weight:900;display:block;text-align:center;margin-bottom:2px}
+    .warm-why{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-top:5px;line-height:1.3}
+    .option{display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .warm-feedback{min-height:52px}
     .option img{display:block;width:64px;height:48px;object-fit:contain;margin:0 auto 6px}
     .quiz-card{background:white;border:3px solid var(--ink);border-radius:26px;padding:27px;box-shadow:8px 8px 0 var(--ink)}
     .quiz-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:900}
@@ -369,7 +378,7 @@
         <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
       <div class="header-meta">
-        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.12.0</strong></button>
+        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.13.0</strong></button>
         <span class="release-status-mini" id="releaseStatusMini" role="status" aria-live="polite"></span>
         <div class="progress-mini" title="Пройденные этапы">
           <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
@@ -518,20 +527,29 @@
       <div class="container warmup-wrap">
         <div>
           <span class="kicker">Разминка на 30 секунд</span>
-          <h2>Какая подсказка правильная?</h2>
-          <p class="section-sub">Нажми на слово, в котором первая гласная стоит под ударением.</p>
-          <div class="warmup-tip"><span>👂</span><div><b>Произнеси медленно:</b><br>под ударением звук тянется и слышится сильнее.</div></div>
+          <h2>Какое слово проверит букву?</h2>
+          <p class="section-sub">В слове <b>л_сно́й</b> пропала буква. Выбери <b>родственное</b> слово, где Е звучит <b>под ударением</b> — оно и подскажет, что писать.</p>
+          <div class="warm-steps">
+            <div class="warm-step"><span class="n">1</span><span>Посмотри на слово с пропуском: какая буква нужна?</span></div>
+            <div class="warm-step"><span class="n">2</span><span>Найди среди вариантов родственника с общим корнем -лес-.</span></div>
+            <div class="warm-step"><span class="n">3</span><span>Проверь: в этом слове Е должно быть под ударением — ле́с.</span></div>
+          </div>
+          <div class="warmup-tip"><span>👂</span><div><b>Произнеси вслух:</b><br>в ударном слоге гласный звучит дольше и ярче.</div></div>
         </div>
         <div class="quiz-card">
-          <div class="quiz-meta"><span>Пробное дело</span><button class="sound-btn" id="speakWarm" aria-label="Произнести слово лесной">🔊</button></div>
-          <div class="quiz-question"><small>Проверь букву Е</small><b>л_сно́й</b></div>
+          <div class="quiz-meta"><span>Пробное дело</span><button class="sound-btn" id="speakWarm" aria-label="Произнести слова лесной, лес, лесник">🔊</button></div>
+          <div class="warm-chain" aria-hidden="false">
+            <span class="need" style="flex-basis:100%">Нужно проверочное слово</span>
+            <span>л_сно́й</span><span class="arr">→</span><span>?</span><span class="arr">→</span><span>буква Е</span>
+          </div>
+          <div class="quiz-question"><small>Какое слово поможет написать Е?</small><b>л_сно́й</b></div>
           <img class="warmup-pic" src="assets/forest.png" alt="Лес">
           <div class="options" id="warmOptions">
-            <button class="option" data-correct="true"><img src="assets/forest.png" alt="">ле́с</button>
-            <button class="option"><img src="assets/fox.png" alt="">лиса́</button>
-            <button class="option"><img src="assets/gardener.png" alt="">лесни́к</button>
+            <button class="option" data-correct="true" data-why="Родственник с корнем -лес-, и Е под ударением: ле́с. Значит, пишем Е."><img src="assets/forest.png" alt="">ле́с<span class="warm-why">Е под ударением</span></button>
+            <button class="option" data-why="Лиса́ — не родственник: другой корень и другой смысл. Проверять нечем."><img src="assets/fox.png" alt="">лиса́<span class="warm-why">другой корень</span></button>
+            <button class="option" data-why="Лесни́к — родственник, но ударение падает на И (лесни́к). Е не слышно ясно — не годится."><img src="assets/gardener.png" alt="">лесни́к<span class="warm-why">ударение на И</span></button>
           </div>
-          <div class="warm-feedback" id="warmFeedback" aria-live="polite">Выбери подсказку</div>
+          <div class="warm-feedback" id="warmFeedback" aria-live="polite">Выбери слово-проверку</div>
         </div>
       </div>
     </section>
@@ -744,20 +762,21 @@
       const u = new SpeechSynthesisUtterance(text.replaceAll('́',''));
       u.lang='ru-RU'; u.rate=.78; speechSynthesis.speak(u);
     }
-    $('#speakWarm').addEventListener('click', () => speak('лесной. лес. лесник'));
+    $('#speakWarm').addEventListener('click', () => speak('лесной. проверочное слово — лес. лесник.'));
 
     // Warm-up
     $$('#warmOptions .option').forEach(btn => btn.addEventListener('click', () => {
+      const fb=$('#warmFeedback');
       if(btn.dataset.correct){
         $$('#warmOptions .option').forEach(b => b.disabled = true);
         btn.classList.add('correct');
-        $('#warmFeedback').className='warm-feedback good';
-        $('#warmFeedback').textContent='Точно! Ле́с — родственное слово, Е под ударением.';
+        fb.className='warm-feedback good';
+        fb.textContent='Верно! '+btn.dataset.why+' Цепочка: л_сно́й → ле́с → Е.';
       } else {
         btn.classList.add('wrong');
-        setTimeout(()=>btn.classList.remove('wrong'),550);
-        $('#warmFeedback').className='warm-feedback bad';
-        $('#warmFeedback').textContent='Пока не слышно ясно. Попробуй другую подсказку!';
+        setTimeout(()=>{btn.classList.remove('wrong');btn.disabled=true;},700);
+        fb.className='warm-feedback bad';
+        fb.textContent='Не тот вариант. '+btn.dataset.why+' Попробуй ещё.';
       }
     }));
 
