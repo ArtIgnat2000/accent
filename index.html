@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.5.0" />
+  <meta name="release-version" content="1.6.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -613,7 +613,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.5.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.6.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -846,6 +846,10 @@
       'цв_тно́й':{src:'assets/colorful.png',alt:'Разноцветные шарики'},
       'р_ды́':{src:'assets/row.png',alt:'Ряд одинаковых деревьев'},
       'з_мляно́й':{src:'assets/earth.png',alt:'Холмик земли с ростком'},
+      'ст_лы́':{src:'assets/table.png',alt:'Деревянный стол'},
+      'н_чно́й':{src:'assets/night.png',alt:'Ночное небо с луной'},
+      'б_ка́':{src:'assets/side.png',alt:'Корова в профиль со стороны бока'},
+      'ст_ло́вая':{src:'assets/dining.png',alt:'Стол с тарелкой, миской и кружкой'},
     };
     function pictureHtml(word){
       const image=WORD_PICTURES[word];
@@ -855,7 +859,7 @@
       'вода́':'в_да́','гора́':'г_ра́','зима́':'з_ма́','поля́':'п_ля́','моря́':'м_ря́',
       'лесно́й':'л_сно́й','морско́й':'м_рско́й','листо́к':'л_сто́к',
       'полево́й':'п_лево́й','дома́шний':'д_ма́шний','окно́':'_кно́',
-      'садо́вник':'с_до́вник','дождли́вый':'д_ждли́вый','следы́':'сл_ды́','цветно́й':'цв_тно́й'
+      'садо́вник':'с_до́вник','дождли́вый':'д_ждли́вый','следы́':'сл_ды́','цветно́й':'цв_тно́й','столы́':'ст_лы́'
     };
     EXTRA_PRACTICE.forEach(t=>{if(WORD_PICTURES[t.word]) PICTURE_PAIRS[t.full]=t.word;});
     $('#startPictures').addEventListener('click',()=>startGame(1,true));
