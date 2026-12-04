@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.9.0" />
+  <meta name="release-version" content="1.10.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -284,8 +284,11 @@
     .bench h3{margin:0 0 4px;font-size:19px}
     .bench .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
     .lab-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-    .lab-chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;cursor:pointer}
+    .lab-chip{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:6px 12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:74px}
+    .lab-chip img{display:block;width:52px;height:40px;object-fit:contain}
     .lab-chip.on{border-color:var(--purple);color:var(--purple);background:#ece5fb}
+    .lever .lever-pic{float:right;width:44px;height:36px;object-fit:contain;margin:0 0 4px 8px}
+    .lab-out .lead-pic{display:block;max-width:110px;max-height:88px;object-fit:contain;margin:0 auto 6px}
     .levers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
     .lever{border:2px solid var(--ink);border-radius:15px;padding:12px 16px;font-weight:900;cursor:pointer;text-align:left;box-shadow:3px 3px 0 var(--ink)}
     .lever small{display:block;font-weight:700;color:var(--muted);font-size:12px;margin-top:3px}
@@ -359,7 +362,7 @@
         <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
       <div class="header-meta">
-        <span class="release-chip" title="Версия сайта">Релиз <strong id="releaseVersion">1.9.0</strong></span>
+        <span class="release-chip" title="Версия сайта">Релиз <strong id="releaseVersion">1.10.0</strong></span>
         <button class="reset-btn header-check" id="checkRelease" type="button">Актуальность</button>
         <div class="progress-mini" title="Пройденные этапы">
           <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
@@ -569,8 +572,8 @@
           <p class="hint">Выбери слово с пропуском и нажми рычаг — превращение произойдёт на глазах. Это разминка: здесь не нужно отвечать верно.</p>
           <div class="lab-chips" id="labChips"></div>
           <div class="levers">
-            <button class="lever form" id="leverForm">🔁 Изменить форму слова<small>то же слово в другой форме: число, падеж</small></button>
-            <button class="lever root" id="leverRoot">🌳 Найти однокоренное<small>родственное слово с общей частью</small></button>
+            <button class="lever form" id="leverForm"><img class="lever-pic" src="assets/water.png" alt="">🔁 Изменить форму слова<small>то же слово в другой форме: число, падеж</small></button>
+            <button class="lever root" id="leverRoot"><img class="lever-pic" src="assets/forest.png" alt="">🌳 Найти однокоренное<small>родственное слово с общей частью</small></button>
           </div>
           <div class="lab-out" id="labOut"><p class="lab-cap">Выбери слово и рычаг ↑</p></div>
         </div>
@@ -1200,21 +1203,28 @@ const FINAL=[
     /* ===== лаборатория: логика ===== */
     let labWord=null;
     const labChipBox=$('#labChips');
-    LAB_CHIPS.forEach((c,i)=>labChipBox.insertAdjacentHTML('beforeend',`<button class="lab-chip" data-i="${i}">${c.w}</button>`));
+    LAB_CHIPS.forEach((c,i)=>labChipBox.insertAdjacentHTML('beforeend',`<button class="lab-chip" data-i="${i}" type="button">${picTag(c.w,'chip-pic')}${c.w}</button>`));
     labChipBox.addEventListener('click',e=>{
       const c=e.target.closest('.lab-chip');if(!c)return;
       $$('.lab-chip',labChipBox).forEach(x=>x.classList.remove('on'));c.classList.add('on');
       labWord=LAB_CHIPS[+c.dataset.i];
-      $('#labOut').innerHTML='<p class="lab-cap">Слово: <b>'+labWord.w+'</b>. Теперь нажми рычаг ↑</p>';
+      $('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово: <b>'+labWord.w+'</b>. Теперь нажми рычаг ↑</p><div class="method-tip">'+(labWord.t==='form'
+        ?'💡 «'+labWord.w+'» проверяется <b>другой формой</b> того же слова.'
+        :'💡 «'+labWord.w+'» проверяется <b>однокоренным</b> словом.')+'</div>';
     });
     function labRun(kind){
       if(!labWord){$('#labOut').innerHTML='<p class="lab-cap">Сначала выбери слово ↑</p>';return;}
-      if(kind!==labWord.t){$('#labOut').innerHTML='<p class="lab-cap">Слово «'+labWord.w+'» проверяется '+(labWord.t==='form'?'изменением формы':'однокоренным словом')+'. Нажми другой рычаг ↑</p>';return;}
+      if(kind!==labWord.t){$('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово «'+labWord.w+'» проверяется '+(labWord.t==='form'?'изменением формы':'однокоренным словом')+'. Нажми другой рычаг ↑</p><div class="method-tip">'+(labWord.t==='form'
+        ?'💡 Нужен рычаг <b>формы слова</b>: то же слово в другом числе или падеже.'
+        :'💡 Нужен рычаг <b>однокоренного</b>: родственник с общим корнем.')+'</div>';return;}
       const check=labWord.check,v=stressedVowel(check);
       const cap=labWord.t==='form'
         ?'«'+labWord.w+'» → «'+check+'»: то же слово в другой форме. Ударение на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.'
         :'«'+labWord.w+'» и «'+check+'» — однокоренные слова. Ударение родственника на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.';
-      $('#labOut').innerHTML='<div class="lab-pair"><div class="pair-col">'+picTag(labWord.w,'opt-pic')+'<span>'+labWord.w+'</span></div><span class="arr">→</span><div class="pair-col">'+picTag(check,'opt-pic')+'<span class="hot">'+check+'</span></div></div><p class="lab-cap">'+cap+'</p>';
+      const tip=labWord.t==='form'
+        ?'💡 Это <b>другая форма</b> того же слова: меняется число или падеж, гласная — та же.'
+        :'💡 Это <b>однокоренное</b> слово: общий смысл и общий корень.';
+      $('#labOut').innerHTML='<div class="lab-pair"><div class="pair-col">'+picTag(labWord.w,'opt-pic')+'<span>'+labWord.w+'</span></div><span class="arr">→</span><div class="pair-col">'+picTag(check,'opt-pic')+'<span class="hot">'+check+'</span></div></div><p class="lab-cap">'+cap+'</p><div class="method-tip">'+tip+'</div>';
     }
     $('#leverForm').addEventListener('click',()=>labRun('form'));
     $('#leverRoot').addEventListener('click',()=>labRun('root'));

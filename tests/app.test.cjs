@@ -63,20 +63,20 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.9.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.10.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.9.0' }) };
+    return { ok: true, json: async () => ({ version: '1.10.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.9.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.10.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.9\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.10\.1/);
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
@@ -248,5 +248,30 @@ test('header names the project, hero shows pictures, tasks explain form vs root'
   assert.ok(d.querySelector('#chainMethod').innerHTML.includes('однокорен'));
   w.eval('fi=fin.findIndex(t=>t.how==="form"); finRender()');
   assert.ok(d.querySelector('#finalMethod').innerHTML.includes('форм'));
+  assert.equal(errors.length, 0);
+});
+test('lab bench chips, levers and transforms show pictures with method tips', () => {
+  const { w, d, errors } = app();
+  // every chip carries a picture
+  const chips = [...d.querySelectorAll('.lab-chip')];
+  assert.ok(chips.length >= 11);
+  for (const chip of chips) {
+    const img = chip.querySelector('img');
+    assert.ok(img && fs.existsSync(img.getAttribute('src')), chip.textContent);
+  }
+  // levers have illustrative pictures
+  assert.ok(d.querySelector('#leverForm img'));
+  assert.ok(d.querySelector('#leverRoot img'));
+  // selecting a chip shows the word picture and method tip
+  d.querySelector('.lab-chip').click();
+  assert.ok(d.querySelector('#labOut .lead-pic'));
+  assert.ok(d.querySelector('#labOut .method-tip'));
+  // correct lever shows both pictures of the pair
+  w.eval('labWord=LAB_CHIPS[0]; labRun("form")');
+  assert.equal(d.querySelectorAll('#labOut .lab-pair img').length, 2);
+  assert.ok(d.querySelector('#labOut .method-tip').innerHTML.includes('форм'));
+  // wrong lever explains the needed method
+  w.eval('labWord=LAB_CHIPS[5]; labRun("form")');
+  assert.ok(d.querySelector('#labOut .method-tip').innerHTML.includes('однокорен'));
   assert.equal(errors.length, 0);
 });
