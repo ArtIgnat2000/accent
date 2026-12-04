@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.10.0" />
+  <meta name="release-version" content="1.11.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -260,8 +260,13 @@
     .footer-brand .brand-mark{color:var(--ink);box-shadow:3px 3px 0 white;border-color:white}
 .footer-note{text-align:right;color:#cbd8e1;font-size:13px;max-width:480px}
     .header-meta{display:flex;align-items:center;gap:12px;margin-left:auto}
-    .release-chip{background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
-    .header-check{margin-top:0}
+    .release-chip{background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);cursor:pointer;font-family:inherit;color:var(--ink)}
+    .release-chip:hover,.release-chip:focus-visible{background:#ffe9a3;transform:translateY(-1px)}
+    .release-chip[aria-busy="true"]{opacity:.75;cursor:progress}
+    .release-status-mini{font-size:11px;font-weight:800;max-width:200px;line-height:1.3;color:var(--muted);white-space:normal}
+    .release-status-mini.ok{color:var(--teal-dark)}
+    .release-status-mini.stale{color:#a65d00}
+    .release-status-mini.err{color:#b43c34}
     .footer-sign{display:flex;align-items:center;gap:14px;color:#e8eef4}
     .naash-logo{width:74px;height:auto;border-radius:10px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
     .sign-text{font-size:14px;line-height:1.45}
@@ -330,7 +335,7 @@
     @media(max-width:920px){.routes-grid,.levers{grid-template-columns:1fr}.coll-grid{grid-template-columns:repeat(2,1fr)}.lb-slots{grid-template-columns:1fr}}
     @media(max-width:920px){
       .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:16px 24px;flex-direction:column;align-items:flex-start}
-      .nav-links.open{display:flex}.menu-button{display:block}.progress-mini{margin-left:auto}.header-meta{gap:8px}.release-chip{font-size:11px;padding:4px 8px}
+      .nav-links.open{display:flex}.menu-button{display:block}.progress-mini{margin-left:auto}.header-meta{gap:8px;flex-wrap:wrap;justify-content:flex-end}.release-chip{font-size:11px;padding:4px 8px}.release-status-mini{max-width:140px}
       .hero-grid{grid-template-columns:1fr;gap:50px}.hero-text{text-align:center}.hero-copy{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-note{justify-content:center}.detective-card{width:min(520px,100%);margin:auto}
       .secret-board{grid-template-columns:1fr}.tabs{border-right:0;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tabs h3,.tab-summary{display:none}.tab{margin:0;padding:10px;font-size:13px}.tab .num{display:none}
       .warmup-wrap{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,1fr)}.route:before{display:none}.card-grid{grid-template-columns:repeat(3,1fr)}
@@ -341,7 +346,7 @@
       section{padding:61px 0}.section-head{display:block}.mini-stamp{display:inline-block;margin-top:16px}.lesson-panel{padding:25px 19px}.tabs{padding:11px}.tab{justify-content:center;text-align:center}.steps{grid-template-columns:1fr}.step{min-height:0}.step:not(:last-child):after{content:"↓";top:auto;bottom:-19px;right:calc(50% - 12px)}.word-chain{font-size:17px;display:block;text-align:center}.word-chain .arrow{display:inline-block;margin:0 6px}.formula-strip{grid-template-columns:auto 1fr}.formula{grid-column:1/-1;text-align:center}
       .warmup-wrap{gap:29px}.warmup h2{font-size:35px}.quiz-card{padding:20px 15px}.options{grid-template-columns:1fr}
       .route{grid-template-columns:1fr 1fr;gap:11px}.route-card{padding:13px 11px;min-height:218px}.island-icon{width:66px;height:66px;font-size:30px}.game-body{padding:27px 14px}.game-options{grid-template-columns:1fr}.game-word{font-size:41px}.card-grid{grid-template-columns:repeat(2,1fr)}
-      .mistake-card{grid-template-columns:1fr;padding:22px}.versus{margin:auto;width:43px;height:43px}.footer-grid{display:block}.footer-note{text-align:left;margin-top:19px}.footer-sign{margin-top:18px}.header-check{display:none}
+      .mistake-card{grid-template-columns:1fr;padding:22px}.versus{margin:auto;width:43px;height:43px}.footer-grid{display:block}.footer-note{text-align:left;margin-top:19px}.footer-sign{margin-top:18px}.release-status-mini{display:none}
     }
     @media(max-width:410px){.route{grid-template-columns:1fr}.route-card{min-height:auto}.card-grid{grid-template-columns:1fr}.library-controls{width:100%;display:grid;grid-template-columns:1fr 1fr}.lib-tab:last-child{grid-column:1/-1}.tabs{grid-template-columns:1fr}.tab{min-height:44px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -362,8 +367,8 @@
         <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
       <div class="header-meta">
-        <span class="release-chip" title="Версия сайта">Релиз <strong id="releaseVersion">1.10.0</strong></span>
-        <button class="reset-btn header-check" id="checkRelease" type="button">Актуальность</button>
+        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.11.0</strong></button>
+        <span class="release-status-mini" id="releaseStatusMini" role="status" aria-live="polite"></span>
         <div class="progress-mini" title="Пройденные этапы">
           <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
         </div>
@@ -673,11 +678,17 @@
     // Сравниваем открытую страницу с публичным файлом версии, обходя кеш браузера.
     async function checkRelease(){
       const status=$('#releaseStatus');
+      const mini=$('#releaseStatusMini');
+      const chip=$('#checkRelease');
+      const setMini=(text,cls)=>{if(!mini)return;mini.textContent=text;mini.className='release-status-mini'+(cls?' '+cls:'');};
       if(!/^https?:$/.test(location.protocol)){
-        status.textContent='При открытии файла напрямую проверить опубликованную версию нельзя.';
+        const msg='При открытии файла напрямую проверить опубликованную версию нельзя.';
+        if(status)status.textContent=msg;setMini('Локальный файл','err');
         return;
       }
-      status.textContent='Проверяем опубликованную версию…';
+      if(status)status.textContent='Проверяем опубликованную версию…';
+      setMini('Проверяем…','');
+      if(chip)chip.setAttribute('aria-busy','true');
       try{
         const url=new URL('version.json', location.href);
         url.searchParams.set('check', Date.now().toString());
@@ -686,10 +697,17 @@
         const latest=await response.json();
         if(typeof latest.version!=='string' || !/^\d+\.\d+\.\d+$/.test(latest.version)) throw new Error('invalid version');
         const current=$('meta[name="release-version"]').content;
-        status.textContent=latest.version===current
+        const ok=latest.version===current;
+        if(status)status.textContent=ok
           ? 'У вас актуальная опубликованная версия.'
           : 'Доступен релиз '+latest.version+'. Обновите страницу; если номер не изменился, попробуйте обновление без кеша.';
-      }catch(e){status.textContent='Не удалось проверить версию. Проверьте подключение и попробуйте ещё раз.';}
+        setMini(ok?'✓ Актуально':'Доступен '+latest.version, ok?'ok':'stale');
+      }catch(e){
+        if(status)status.textContent='Не удалось проверить версию. Проверьте подключение и попробуйте ещё раз.';
+        setMini('Нет связи','err');
+      }finally{
+        if(chip)chip.removeAttribute('aria-busy');
+      }
     }
     $('#checkRelease').addEventListener('click',checkRelease);
     checkRelease();
