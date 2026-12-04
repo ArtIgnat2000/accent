@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.7.0" />
+  <meta name="release-version" content="1.8.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -246,10 +246,18 @@
     .versus{background:var(--coral);color:white;border:2px solid var(--ink);border-radius:50%;width:53px;height:53px;display:grid;place-items:center;font-weight:900;transform:rotate(-7deg)}
 
     footer{background:var(--ink);color:white;padding:38px 0}
-    .footer-grid{display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .footer-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:25px}
+    .footer-left{display:flex;flex-direction:column;gap:16px}
     .footer-brand{display:flex;gap:12px;align-items:center;font-weight:900}
     .footer-brand .brand-mark{color:var(--ink);box-shadow:3px 3px 0 white;border-color:white}
-    .footer-note{text-align:right;color:#cbd8e1;font-size:13px;max-width:480px}
+.footer-note{text-align:right;color:#cbd8e1;font-size:13px;max-width:480px}
+    .header-meta{display:flex;align-items:center;gap:12px;margin-left:auto}
+    .release-chip{background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+    .header-check{margin-top:0}
+    .footer-sign{display:flex;align-items:center;gap:14px;color:#e8eef4}
+    .naash-logo{width:74px;height:auto;border-radius:10px;background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .sign-text{font-size:14px;line-height:1.45}
+    .sign-text b{font-size:16px;letter-spacing:.02em}
     .reset-btn{border:1px solid #7890a4;color:#dbe5ed;background:transparent;border-radius:10px;padding:8px 11px;font-size:12px;cursor:pointer;margin-top:8px}
 
 
@@ -311,7 +319,7 @@
     @media(max-width:920px){.routes-grid,.levers{grid-template-columns:1fr}.coll-grid{grid-template-columns:repeat(2,1fr)}.lb-slots{grid-template-columns:1fr}}
     @media(max-width:920px){
       .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:16px 24px;flex-direction:column;align-items:flex-start}
-      .nav-links.open{display:flex}.menu-button{display:block}.progress-mini{margin-left:auto}
+      .nav-links.open{display:flex}.menu-button{display:block}.progress-mini{margin-left:auto}.header-meta{gap:8px}.release-chip{font-size:11px;padding:4px 8px}
       .hero-grid{grid-template-columns:1fr;gap:50px}.hero-text{text-align:center}.hero-copy{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-note{justify-content:center}.detective-card{width:min(520px,100%);margin:auto}
       .secret-board{grid-template-columns:1fr}.tabs{border-right:0;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tabs h3,.tab-summary{display:none}.tab{margin:0;padding:10px;font-size:13px}.tab .num{display:none}
       .warmup-wrap{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,1fr)}.route:before{display:none}.card-grid{grid-template-columns:repeat(3,1fr)}
@@ -322,7 +330,7 @@
       section{padding:61px 0}.section-head{display:block}.mini-stamp{display:inline-block;margin-top:16px}.lesson-panel{padding:25px 19px}.tabs{padding:11px}.tab{justify-content:center;text-align:center}.steps{grid-template-columns:1fr}.step{min-height:0}.step:not(:last-child):after{content:"↓";top:auto;bottom:-19px;right:calc(50% - 12px)}.word-chain{font-size:17px;display:block;text-align:center}.word-chain .arrow{display:inline-block;margin:0 6px}.formula-strip{grid-template-columns:auto 1fr}.formula{grid-column:1/-1;text-align:center}
       .warmup-wrap{gap:29px}.warmup h2{font-size:35px}.quiz-card{padding:20px 15px}.options{grid-template-columns:1fr}
       .route{grid-template-columns:1fr 1fr;gap:11px}.route-card{padding:13px 11px;min-height:218px}.island-icon{width:66px;height:66px;font-size:30px}.game-body{padding:27px 14px}.game-options{grid-template-columns:1fr}.game-word{font-size:41px}.card-grid{grid-template-columns:repeat(2,1fr)}
-      .mistake-card{grid-template-columns:1fr;padding:22px}.versus{margin:auto;width:43px;height:43px}.footer-grid{display:block}.footer-note{text-align:left;margin-top:19px}
+      .mistake-card{grid-template-columns:1fr;padding:22px}.versus{margin:auto;width:43px;height:43px}.footer-grid{display:block}.footer-note{text-align:left;margin-top:19px}.footer-sign{margin-top:18px}.header-check{display:none}
     }
     @media(max-width:410px){.route{grid-template-columns:1fr}.route-card{min-height:auto}.card-grid{grid-template-columns:1fr}.library-controls{width:100%;display:grid;grid-template-columns:1fr 1fr}.lib-tab:last-child{grid-column:1/-1}.tabs{grid-template-columns:1fr}.tab{min-height:44px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -342,8 +350,12 @@
       <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
         <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
-      <div class="progress-mini" title="Пройденные этапы">
-        <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
+      <div class="header-meta">
+        <span class="release-chip" title="Версия сайта">Релиз <strong id="releaseVersion">1.8.0</strong></span>
+        <button class="reset-btn header-check" id="checkRelease" type="button">Актуальность</button>
+        <div class="progress-mini" title="Пройденные этапы">
+          <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
+        </div>
       </div>
       <button class="menu-button" id="menuButton" aria-label="Открыть меню" aria-expanded="false">≡</button>
     </div>
@@ -626,8 +638,14 @@
 
   <footer>
     <div class="container footer-grid">
-      <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.7.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-left">
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
+        <div class="footer-sign">
+          <img class="naash-logo" src="assets/naash.png" alt="Логотип НААШ">
+          <div class="sign-text">Проект Виктора и Николая Игнатьевых.<br><b>НААШ 186</b></div>
+        </div>
+      </div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -905,7 +923,30 @@
       'крот':'assets/moles.png','кроты':'assets/moles.png','кро́т':'assets/moles.png',
       'зонт':'assets/umbrella.png','зонты':'assets/umbrella.png','зо́нт':'assets/umbrella.png',
       'сова':'assets/sova.png','совы':'assets/sova.png','со́вы':'assets/sova.png',
-      'столовая':'assets/dining.png','ст_ло́вая':'assets/dining.png'
+      'столовая':'assets/dining.png','ст_ло́вая':'assets/dining.png',
+      'води́ца':'assets/water.png','водяно́й':'assets/water.png','водица':'assets/water.png','водяной':'assets/water.png',
+      'гори́стый':'assets/gora.png','горня́к':'assets/gora.png','гористый':'assets/gora.png','горняк':'assets/gora.png',
+      'речно́й':'assets/river.png','речной':'assets/river.png',
+      'зимо́вка':'assets/winter.png','зимовка':'assets/winter.png',
+      'поля́на':'assets/field.png','поляна':'assets/field.png',
+      'сосно́вый':'assets/pine.png','сосновый':'assets/pine.png',
+      'моря́к':'assets/sea.png','моряк':'assets/sea.png','морско́й':'assets/sea.png','морской':'assets/sea.png',
+      'сади́ть':'assets/garden.png','садить':'assets/garden.png','сажа́':'assets/garden.png','сажа':'assets/garden.png',
+      'листва́':'assets/leaf.png','листва':'assets/leaf.png',
+      'моро́с':'assets/rain.png','мороc':'assets/rain.png','мороc':'assets/rain.png',
+      'осина́':'assets/forest.png','осина':'assets/forest.png',
+      'холод':'assets/winter.png',
+      'око́шко':'assets/window.png','окошко':'assets/window.png',
+      'дверь':'assets/house.png',
+      'лиса́':'assets/fox.png','лиса':'assets/fox.png','лисы':'assets/fox.png',
+      'ры́ба':'assets/fish.png','рыба':'assets/fish.png','рыбы':'assets/fish.png',
+      'овраг':'assets/hill.png',
+      'цветы́':'assets/flower.png','цветы':'assets/flower.png',
+      'дома́':'assets/house.png','дома':'assets/house.png',
+      'дожди':'assets/rain.png','дожди́':'assets/rain.png',
+      'сады́':'assets/garden.png','сады':'assets/garden.png',
+      'леса́':'assets/forest.png','леса':'assets/forest.png',
+      'зимы':'assets/winter.png'
     };
     function picSrcFor(word){
       if(!word) return '';
