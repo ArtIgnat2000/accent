@@ -63,20 +63,20 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.6.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.7.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.6.0' }) };
+    return { ok: true, json: async () => ({ version: '1.7.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.6.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.7.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.6\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.7\.1/);
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
@@ -133,7 +133,8 @@ test('pictures are shown in regular and laboratory tasks only when relevant', ()
   w.eval('startGame(1); game.tasks[0]=clueTasks.find(t=>t.word==="г_ра́"); renderTask()');
   assert.match(d.querySelector('#gameBody img').getAttribute('src'), /gora\.png$/);
   w.eval('delete WORD_PICTURES["б_ка́"]; game.tasks[0]=clueTasks.find(t=>t.word==="б_ка́"); renderTask()');
-  assert.equal(d.querySelector('#gameBody img'), null);
+  // options may still carry check-word pictures; the main word slot itself has no source
+  assert.equal(d.querySelector('#gameBody .word-picture'), null);
   w.eval('ci=chain.findIndex(t=>t.w==="с_ва́"); chainRender()');
   assert.match(d.querySelector('#chainPicture img').getAttribute('src'), /sova\.png$/);
   w.eval('ci=chain.findIndex(t=>t.w==="б_ка́"); chainRender()');
@@ -159,7 +160,8 @@ test('method and final tasks show matching images, with no stale image', () => {
   w.eval('startGame(3); game.tasks[0]=methodTasks.find(t=>t.pair.startsWith("столы́")); renderTask()');
   assert.match(d.querySelector('#gameBody img').getAttribute('src'), /table\.png$/);
   w.eval('delete WORD_PICTURES["ст_лы́"]; game.tasks[0]=methodTasks.find(t=>t.pair.startsWith("столы́")); renderTask()');
-  assert.equal(d.querySelector('#gameBody img'), null);
+  // both sides of the pair still resolve via CHECK_SOURCES
+  assert.ok(d.querySelectorAll('.pair-show img').length >= 1);
   w.eval('fi=fin.findIndex(t=>t.w==="гр_бы́"); finRender()');
   assert.match(d.querySelector('#finalPicture img').getAttribute('src'), /mushroom\.png$/);
   w.eval('delete WORD_PICTURES["р_ды́"]; fi=fin.findIndex(t=>t.w==="р_ды́"); finRender()');
@@ -180,5 +182,43 @@ test('new illustrations are connected to each relevant task and existing files',
   w.eval('fi=fin.findIndex(t=>t.w==="с_ды́"); finRender()');
   assert.match(d.querySelector('#finalPicture img').getAttribute('src'), /garden\.png$/);
   assert.ok(d.querySelector('#exampleGrid img[src="assets/footprints.png"]'));
+  assert.equal(errors.length, 0);
+});
+test('check words and options show matching pictures everywhere possible', () => {
+  const { w, d, errors } = app();
+  // clue options carry pictures when a source exists
+  w.eval('startGame(1); game.tasks[0]=clueTasks.find(t=>t.word==="в_да́"); game.tasks[0].options=shuffle([...game.tasks[0].options]); renderTask()');
+  const optImgs = [...d.querySelectorAll('#gameBody .game-option img')];
+  assert.ok(optImgs.length >= 1, 'clue options should include pictures');
+  assert.ok(optImgs.every(img => fs.existsSync(img.getAttribute('src'))));
+  // letter prompt shows the checking word picture
+  w.eval('startGame(2); game.tasks[0]=letterTasks.find(t=>t.check==="во́ды"); renderTask()');
+  assert.match(d.querySelector('.check-pic').getAttribute('src'), /water\.png$/);
+  // method pair shows both sides
+  w.eval('startGame(3); game.tasks[0]=methodTasks.find(t=>t.pair==="вода́ → во́ды"); renderTask()');
+  const pairImgs = [...d.querySelectorAll('.pair-show img')];
+  assert.equal(pairImgs.length, 2);
+  assert.match(pairImgs[0].getAttribute('src'), /water\.png$/);
+  assert.match(pairImgs[1].getAttribute('src'), /water\.png$/);
+  // chain and final option buttons include pictures
+  w.eval('ci=0; chainRender()');
+  assert.ok(d.querySelectorAll('#chainOpts .game-option img').length >= 1);
+  w.eval('fi=0; finRender()');
+  assert.ok(d.querySelectorAll('#finalOpts .game-option img').length >= 1);
+  // case stage 0 options include pictures
+  click(d, '#caseStart');
+  assert.ok(d.querySelectorAll('#caseOptions .game-option img').length >= 1);
+  // lab pair shows both pictures
+  w.eval('labWord=LAB_CHIPS[0]; labRun("form")');
+  assert.equal(d.querySelectorAll('#labOut .lab-pair img').length, 2);
+  // example answer reveals check word picture on flip
+  w.eval("renderExamples()");
+  const card = d.querySelector('.example-card');
+  card.querySelector('.flip-btn').click();
+  assert.ok(card.querySelector('.example-answer img'));
+  // collection card includes picture after collecting
+  w.eval('collectWord("вода́","во́ды","тест"); renderCollection()');
+  const coll = d.querySelector('.coll-card');
+  assert.ok(coll && coll.querySelector('img'));
   assert.equal(errors.length, 0);
 });
