@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="release-version" content="1.0.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -606,13 +607,37 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.0.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
   <script>
     const $ = (q, el=document) => el.querySelector(q);
     const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+
+    // Сравниваем открытую страницу с публичным файлом версии, обходя кеш браузера.
+    async function checkRelease(){
+      const status=$('#releaseStatus');
+      if(!/^https?:$/.test(location.protocol)){
+        status.textContent='При открытии файла напрямую проверить опубликованную версию нельзя.';
+        return;
+      }
+      status.textContent='Проверяем опубликованную версию…';
+      try{
+        const url=new URL('version.json', location.href);
+        url.searchParams.set('check', Date.now().toString());
+        const response=await fetch(url, {cache:'no-store'});
+        if(!response.ok) throw new Error('version unavailable');
+        const latest=await response.json();
+        if(typeof latest.version!=='string' || !/^\d+\.\d+\.\d+$/.test(latest.version)) throw new Error('invalid version');
+        const current=$('meta[name="release-version"]').content;
+        status.textContent=latest.version===current
+          ? 'У вас актуальная опубликованная версия.'
+          : 'Доступен релиз '+latest.version+'. Обновите страницу; если номер не изменился, попробуйте обновление без кеша.';
+      }catch(e){status.textContent='Не удалось проверить версию. Проверьте подключение и попробуйте ещё раз.';}
+    }
+    $('#checkRelease').addEventListener('click',checkRelease);
+    checkRelease();
 
     // Header and hero
     $('#menuButton').addEventListener('click', () => {
