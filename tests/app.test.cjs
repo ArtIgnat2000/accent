@@ -63,20 +63,20 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.2.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.2.1');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.2.0' }) };
+    return { ok: true, json: async () => ({ version: '1.2.1' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.2.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.2.2' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.2\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.2\.2/);
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
@@ -131,11 +131,11 @@ test('illustrated practice shows four local images and does not unlock islands',
 test('pictures are shown in regular and laboratory tasks only when relevant', () => {
   const { w, d, errors } = app();
   w.eval('startGame(1); game.tasks[0]=clueTasks.find(t=>t.word==="г_ра́"); renderTask()');
-  assert.match(d.querySelector('#gameBody img').getAttribute('src'), /gora\.jpg$/);
+  assert.match(d.querySelector('#gameBody img').getAttribute('src'), /gora\.png$/);
   w.eval('game.tasks[0]=clueTasks.find(t=>t.word==="в_да́"); renderTask()');
   assert.equal(d.querySelector('#gameBody img'), null);
   w.eval('ci=chain.findIndex(t=>t.w==="с_ва́"); chainRender()');
-  assert.match(d.querySelector('#chainPicture img').getAttribute('src'), /sova\.jpg$/);
+  assert.match(d.querySelector('#chainPicture img').getAttribute('src'), /sova\.png$/);
   w.eval('ci=chain.findIndex(t=>t.w==="в_да́"); chainRender()');
   assert.equal(d.querySelector('#chainPicture img'), null);
   assert.equal(errors.length, 0);
