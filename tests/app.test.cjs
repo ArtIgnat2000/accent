@@ -63,20 +63,24 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.10.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.11.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.10.0' }) };
+    return { ok: true, json: async () => ({ version: '1.11.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
+  assert.match(d.querySelector('#releaseStatusMini').textContent, /Актуально/);
+  assert.ok(d.querySelector('#releaseStatusMini').className.includes('ok'));
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.10.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.11.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.10\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.11\.1/);
+  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.11\.1/);
+  assert.ok(d.querySelector('#releaseStatusMini').className.includes('stale'));
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
