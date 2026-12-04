@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.6.0" />
+  <meta name="release-version" content="1.7.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -183,6 +183,20 @@
     .task-tag{display:inline-block;background:var(--blue-soft);color:#315da9;border-radius:999px;padding:6px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:900}
     .game-prompt{font-size:18px;color:var(--muted);margin:15px 0 4px}
     .word-picture{display:block;width:auto;height:auto;max-width:min(260px,80%);max-height:220px;object-fit:contain;margin:12px auto 10px}
+    .opt-pic{display:block;max-width:78px;max-height:58px;object-fit:contain;margin:0 auto 7px}
+    .check-pic{display:inline-block;vertical-align:middle;max-width:64px;max-height:48px;object-fit:contain;margin:0 0 0 8px}
+    .pair-show{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 18px}
+    .pair-side{text-align:center;min-width:110px}
+    .pair-side img{max-width:130px;max-height:100px;object-fit:contain;margin:0 auto 4px;display:block}
+    .pair-side .pair-word{font-family:Georgia,serif;font-size:clamp(28px,5vw,40px);font-weight:900}
+    .pair-side .arr-big{color:var(--coral);font-weight:900;font-size:34px}
+    .coll-card img{display:block;max-width:96px;max-height:72px;object-fit:contain;margin:0 auto 6px}
+    .example-answer img{display:inline-block;vertical-align:middle;max-width:52px;max-height:40px;object-fit:contain;margin-right:7px}
+    .lab-pair img{max-width:96px;max-height:72px;object-fit:contain;display:block;margin:0 auto 4px}
+    .lab-pair .pair-col{text-align:center}
+    .mistake-side img{display:block;max-width:110px;max-height:80px;object-fit:contain;margin-top:8px}
+    .word-chain img{max-width:64px;max-height:48px;object-fit:contain;vertical-align:middle;margin-left:6px}
+    .robot-pic{float:right;margin:0 0 6px 10px;max-width:84px;max-height:64px;object-fit:contain}
     .example-card .word-picture{max-width:130px;max-height:100px;margin:8px auto}
     .picture-practice{margin:0 0 22px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:var(--white)}
     .picture-practice p{margin:4px 0 12px;color:var(--muted)}
@@ -430,7 +444,7 @@
               <div class="step"><small>2. Измени число</small><b>одна зима → много зим</b></div>
               <div class="step"><small>3. Услышь под ударением</small><b>зи́мы → пишу И</b></div>
             </div>
-            <div class="word-chain"><span>з<span class="stress">и</span>ма́</span><span class="arrow">проверяю →</span><span><span class="stress">зи́</span>мы</span><span>ответ: <span class="stress">И</span></span></div>
+            <div class="word-chain"><span>з<span class="stress">и</span>ма́<img src="assets/winter.png" alt="Зима"></span><span class="arrow">проверяю →</span><span><span class="stress">зи́</span>мы<img src="assets/winter.png" alt="Зима"></span><span>ответ: <span class="stress">И</span></span></div>
             <p class="lesson-note">Ещё так же: вода́ — во́ды, гора́ — го́ры, моря́ — мо́ре.</p>
           </div>
 
@@ -441,7 +455,7 @@
               <div class="step"><small>2. Назови родственное</small><b>лес</b><br><span style="color:var(--muted);font-size:13px">Это уже другое слово</span></div>
               <div class="step"><small>3. Услышь под ударением</small><b>ле́с → пишу Е</b></div>
             </div>
-            <div class="word-chain"><span>л<span class="stress">е</span>сно́й</span><span class="arrow">родственное →</span><span><span class="stress">ле́с</span></span><span>ответ: <span class="stress">Е</span></span></div>
+            <div class="word-chain"><span>л<span class="stress">е</span>сно́й<img src="assets/forest.png" alt="Лес"></span><span class="arrow">родственное →</span><span><span class="stress">ле́с</span><img src="assets/forest.png" alt="Лес"></span><span>ответ: <span class="stress">Е</span></span></div>
             <p class="lesson-note">Ещё так же: морско́й — мо́ре, садо́вник — сад, цветно́й — цвет.</p>
           </div>
 
@@ -452,7 +466,7 @@
               <div class="step"><small>Шаг 2</small><b>Выбери способ</b><br><span style="color:var(--muted);font-size:13px">Форма или однокоренное</span></div>
               <div class="step"><small>Шаги 3–4</small><b>Проверь и напиши</b><br><span style="color:var(--muted);font-size:13px">Под ударением слышно ясно</span></div>
             </div>
-            <div class="word-chain"><span>п<span class="stress">о</span>ля́</span><span class="arrow">форма →</span><span><span class="stress">по́</span>ле</span><span>пишу <span class="stress">О</span></span></div>
+            <div class="word-chain"><span>п<span class="stress">о</span>ля́<img src="assets/field.png" alt="Поле"></span><span class="arrow">форма →</span><span><span class="stress">по́</span>ле<img src="assets/field.png" alt="Поле"></span><span>пишу <span class="stress">О</span></span></div>
             <p class="lesson-note">Важно: проверочное слово должно быть близким по смыслу. «Лиса» и «лист» похожи, но у них разные корни!</p>
           </div>
         </div>
@@ -602,9 +616,9 @@
     <section class="mistake">
       <div class="container">
         <div class="mistake-card">
-          <div class="mistake-side"><div class="mistake-icon">✅</div><div><h3>Подходит</h3><p><b>л<span class="stress">е</span>сно́й — ле́с</b><br>Слова родственные, а Е стала ударной.</p></div></div>
+          <div class="mistake-side"><div class="mistake-icon">✅</div><div><h3>Подходит</h3><p><b>л<span class="stress">е</span>сно́й — ле́с</b><br>Слова родственные, а Е стала ударной.</p><img src="assets/forest.png" alt="Лес"></div></div>
           <div class="versus">НО</div>
-          <div class="mistake-side"><div class="mistake-icon">⛔</div><div><h3>Не подходит</h3><p><b>лиса́ — лист</b><br>Слова только похожи по звучанию, но смысл и корни разные.</p></div></div>
+          <div class="mistake-side"><div class="mistake-icon">⛔</div><div><h3>Не подходит</h3><p><b>лиса́ — лист</b><br>Слова только похожи по звучанию, но смысл и корни разные.</p><img src="assets/leaf.png" alt="Лист"></div></div>
         </div>
       </div>
     </section>
@@ -613,7 +627,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.6.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.7.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -855,6 +869,62 @@
       const image=WORD_PICTURES[word];
       return image?`<img class="word-picture" src="${image.src}" alt="${image.alt}">`:'';
     }
+    function stripStress(w){return String(w||'').normalize('NFD').replace(/\u0301/g,'').normalize('NFC')}
+    const CHECK_SOURCES={
+      'воды':'assets/water.png','вода':'assets/water.png','во́ды':'assets/water.png',
+      'горы':'assets/gora.png','гора':'assets/gora.png',
+      'реки':'assets/river.png','река':'assets/river.png',
+      'зимы':'assets/winter.png','зима':'assets/winter.png',
+      'поле':'assets/field.png','поля':'assets/field.png',
+      'море':'assets/sea.png','моря':'assets/sea.png',
+      'сосны':'assets/pine.png','сосна':'assets/pine.png',
+      'окна':'assets/window.png','окно':'assets/window.png',
+      'лес':'assets/forest.png','леса':'assets/forest.png','ле́с':'assets/forest.png',
+      'сад':'assets/garden.png','сады':'assets/garden.png','са́д':'assets/garden.png',
+      'лист':'assets/leaf.png','листа':'assets/leaf.png','ли́ст':'assets/leaf.png',
+      'дождь':'assets/rain.png','дожди':'assets/rain.png','до́ждь':'assets/rain.png',
+      'дом':'assets/house.png','дома':'assets/house.png','до́м':'assets/house.png',
+      'след':'assets/footprints.png','следы':'assets/footprints.png','сле́д':'assets/footprints.png',
+      'гриб':'assets/mushroom.png','грибы':'assets/mushroom.png','гри́б':'assets/mushroom.png',
+      'мост':'assets/bridge.png','мосты':'assets/bridge.png','мо́ст':'assets/bridge.png',
+      'ряд':'assets/row.png','ряды':'assets/row.png',
+      'холм':'assets/hill.png','холмы':'assets/hill.png','хо́лм':'assets/hill.png',
+      'цвет':'assets/flower.png','цветы':'assets/flower.png','цве́т':'assets/flower.png',
+      'земли':'assets/earth.png','земля':'assets/earth.png',
+      'ночь':'assets/night.png','ночной':'assets/night.png',
+      'стол':'assets/table.png','столы':'assets/table.png',
+      'стены':'assets/wall.png','стена':'assets/wall.png','сте́ны':'assets/wall.png',
+      'росы':'assets/dew.png','роса':'assets/dew.png','ро́сы':'assets/dew.png',
+      'травы':'assets/trava.png','трава':'assets/trava.png','тра́вы':'assets/trava.png',
+      'тропы':'assets/trail.png','тропа':'assets/trail.png','тро́пы':'assets/trail.png',
+      'ноги':'assets/leg.png','нога':'assets/leg.png','но́ги':'assets/leg.png',
+      'рог':'assets/horn.png','рога':'assets/horn.png','ро́г':'assets/horn.png',
+      'бок':'assets/side.png','бо́к':'assets/side.png',
+      'волны':'assets/volna.png','волна':'assets/volna.png','во́лны':'assets/volna.png',
+      'слон':'assets/elephants.png','слоны':'assets/elephants.png','сло́н':'assets/elephants.png',
+      'крот':'assets/moles.png','кроты':'assets/moles.png','кро́т':'assets/moles.png',
+      'зонт':'assets/umbrella.png','зонты':'assets/umbrella.png','зо́нт':'assets/umbrella.png',
+      'сова':'assets/sova.png','совы':'assets/sova.png','со́вы':'assets/sova.png',
+      'столовая':'assets/dining.png','ст_ло́вая':'assets/dining.png'
+    };
+    function picSrcFor(word){
+      if(!word) return '';
+      if(WORD_PICTURES[word]) return WORD_PICTURES[word].src;
+      const bare=stripStress(word);
+      if(CHECK_SOURCES[word]||CHECK_SOURCES[bare]) return CHECK_SOURCES[word]||CHECK_SOURCES[bare];
+      if(PICTURE_PAIRS[word]) return WORD_PICTURES[PICTURE_PAIRS[word]].src;
+      for(const k in WORD_PICTURES){if(stripStress(k)===bare||stripStress(k).replace(/_/g,'')===bare.replace(/_/g,''))return WORD_PICTURES[k].src;}
+      return '';
+    }
+    function picTag(word,cls){
+      const src=picSrcFor(word);
+      if(!src) return '';
+      const alt=(WORD_PICTURES[word]&&WORD_PICTURES[word].alt)||'';
+      return `<img class="${cls}" src="${src}" alt="${alt}">`;
+    }
+    function optBtn(o,attr,val){
+      return `<button class="game-option" ${attr}="${val!=null?val:o}">${picTag(o,'opt-pic')}${o}</button>`;
+    }
     const PICTURE_PAIRS={
       'вода́':'в_да́','гора́':'г_ра́','зима́':'з_ма́','поля́':'п_ля́','моря́':'м_ря́',
       'лесно́й':'л_сно́й','морско́й':'м_рско́й','листо́к':'л_сто́к',
@@ -890,12 +960,12 @@
       const kind=game.level===1?'clue':game.level===2?'letter':game.level===3?'method':task.kind;
       let html='';
       if(kind==='clue'){
-        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>`<button class="game-option" data-value="${o}">${o}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>optBtn(o,'data-value')).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else if(kind==='letter'){
         const vowels=shuffle([...new Set([task.letter,...shuffle(['а','о','е','и','я']).filter(x=>x!==task.letter).slice(0,3)])]);
-        html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b></div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b>${picTag(task.check,'check-pic')}</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else {
-        html=`<div class="game-content"><span class="task-tag">Определи способ</span><div class="game-prompt">Как получили проверочное слово?</div>${pictureHtml(PICTURE_PAIRS[task.pair.split(' → ')[0]])}<div class="game-word">${task.pair}</div><div class="game-options methods"><button class="game-option" data-value="form">🔁 Изменили форму</button><button class="game-option" data-value="root">🌳 Подобрали однокоренное</button></div><div class="game-feedback" id="gameFeedback">Подумай: это то же слово или новое родственное?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        const sides=task.pair.split(' → ');html=`<div class="game-content"><span class="task-tag">Определи способ</span><div class="game-prompt">Как получили проверочное слово?</div><div class="pair-show"><div class="pair-side">${picTag(sides[0],'opt-pic')||pictureHtml(PICTURE_PAIRS[sides[0]])}<div class="pair-word">${sides[0]}</div></div><div class="pair-side"><div class="arr-big">→</div></div><div class="pair-side">${picTag(sides[1],'opt-pic')}<div class="pair-word">${sides[1]}</div></div></div><div class="game-options methods"><button class="game-option" data-value="form">🔁 Изменили форму</button><button class="game-option" data-value="root">🌳 Подобрали однокоренное</button></div><div class="game-feedback" id="gameFeedback">Подумай: это то же слово или новое родственное?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       }
       $('#gameBody').innerHTML=html;
       $$('.game-option,.letter-btn',$('#gameBody')).forEach(btn=>btn.addEventListener('click',()=>answerTask(btn,kind,task)));
@@ -977,7 +1047,7 @@
     ];
     function renderExamples(filter='all'){
       const list=filter==='all'?examples:examples.filter(x=>x.type===filter);
-      $('#exampleGrid').innerHTML=list.map((x,i)=>`<article class="example-card"><small>${x.type==='form'?'Измени форму':'Найди однокоренное'}</small>${pictureHtml(x.q)}<div class="example-question">${x.q}</div><div class="example-answer">${x.a}</div><button class="flip-btn" aria-expanded="false">Показать ответ</button></article>`).join('');
+      $('#exampleGrid').innerHTML=list.map((x,i)=>`<article class="example-card"><small>${x.type==='form'?'Измени форму':'Найди однокоренное'}</small>${pictureHtml(x.q)}<div class="example-question">${x.q}</div><div class="example-answer">${picTag(x.a.split(' → ')[0],'opt-pic')}${x.a}</div><button class="flip-btn" aria-expanded="false">Показать ответ</button></article>`).join('');
       $$('.flip-btn',$('#exampleGrid')).forEach(btn=>btn.addEventListener('click',()=>{
         const card=btn.closest('.example-card'),open=card.classList.toggle('open');
         btn.textContent=open?'Спрятать ответ':'Показать ответ';btn.setAttribute('aria-expanded',open);
@@ -1069,7 +1139,7 @@ const FINAL=[
       $('#collCount').textContent=keys.length;
       $('#collEmpty').style.display=keys.length?'none':'block';
       $('#collGrid').innerHTML=keys.map(k=>{const c=progress.collected[k];
-        return `<div class="coll-card"><div class="w">${k}</div><div class="c">проверка: ${c.check}</div><span class="m">${c.mode}</span></div>`;}).join('');
+        return `<div class="coll-card">${picTag(k,'opt-pic')}<div class="w">${k}</div><div class="c">проверка: ${c.check}${picTag(c.check,'check-pic')}</div><span class="m">${c.mode}</span></div>`;}).join('');
     }
 
     /* ===== лаборатория: логика ===== */
@@ -1089,7 +1159,7 @@ const FINAL=[
       const cap=labWord.t==='form'
         ?'«'+labWord.w+'» → «'+check+'»: то же слово в другой форме. Ударение на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.'
         :'«'+labWord.w+'» и «'+check+'» — однокоренные слова. Ударение родственника на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.';
-      $('#labOut').innerHTML='<div class="lab-pair"><span>'+labWord.w+'</span><span class="arr">→</span><span class="hot">'+check+'</span></div><p class="lab-cap">'+cap+'</p>';
+      $('#labOut').innerHTML='<div class="lab-pair"><div class="pair-col">'+picTag(labWord.w,'opt-pic')+'<span>'+labWord.w+'</span></div><span class="arr">→</span><div class="pair-col">'+picTag(check,'opt-pic')+'<span class="hot">'+check+'</span></div></div><p class="lab-cap">'+cap+'</p>';
     }
     $('#leverForm').addEventListener('click',()=>labRun('form'));
     $('#leverRoot').addEventListener('click',()=>labRun('root'));
@@ -1111,7 +1181,7 @@ const FINAL=[
       $('#chainPicture').innerHTML=pictureHtml(t.w);
       $('#chainWord').innerHTML=wordHtml(t.w);
       chainSlots(null);
-      $('#chainOpts').innerHTML=shuffle(t.opts).map(o=>`<button class="game-option" data-v="${o}">${o}</button>`).join('');
+      $('#chainOpts').innerHTML=shuffle(t.opts).map(o=>optBtn(o,'data-v')).join('');
       $('#chainFb').className='game-feedback';$('#chainFb').textContent='Можно произнести варианты вслух';
       $('#chainNext').classList.remove('show');
     }
@@ -1153,7 +1223,7 @@ const FINAL=[
     function errRender(){
       const t=ERRS[ei];
       $('#errCount').textContent='Случай '+(ei+1)+' из '+ERRS.length;
-      $('#robotSay').innerHTML=t.say;$('#errQ').textContent=t.q;
+      {const bm=String(t.say).match(/<b>([^<]+)<\/b>/);$('#robotSay').innerHTML=(bm?picTag(bm[1].replace(/[«»]/g,''),'robot-pic'):'')+t.say;$('#errQ').textContent=t.q;}
       $('#errOpts').innerHTML=t.opts.map((o,i)=>`<button class="game-option" data-i="${i}" style="text-align:left">${o}</button>`).join('');
       $('#errFb').className='game-feedback';$('#errFb').textContent='';$('#errNext').classList.remove('show');
     }
@@ -1182,7 +1252,7 @@ const FINAL=[
       $('#finalCount').textContent='Слово '+(fi+1)+' из '+fin.length;
       $('#finalPicture').innerHTML=pictureHtml(t.w);
       $('#finalWord').innerHTML=wordHtml(t.w);
-      $('#finalOpts').innerHTML=shuffle(t.opts).map(o=>`<button class="game-option" data-v="${o}">${o}</button>`).join('');
+      $('#finalOpts').innerHTML=shuffle(t.opts).map(o=>optBtn(o,'data-v')).join('');
       $('#finalFb').className='game-feedback';$('#finalFb').textContent='';$('#finalNext').classList.remove('show');
     }
     $('#finalOpts').addEventListener('click',e=>{
@@ -1254,13 +1324,13 @@ const FINAL=[
     }
     function caseStageRender(){
       const t=caseItems[caseIndex];let choices;
-      if(caseStage===0){$('#casePrompt').textContent='Какое слово поможет проверить пропущенную гласную?';choices=shuffle(t.opts).map(v=>({v,label:v}));}
+      if(caseStage===0){$('#casePrompt').textContent='Какое слово поможет проверить пропущенную гласную?';choices=shuffle(t.opts).map(v=>({v,label:v,pic:picTag(v,'opt-pic')}));}
       else if(caseStage===1){
         $('#casePrompt').textContent='🔦 Посвети на ударную гласную в слове «'+t.check+'»: нажми на неё.';
         const letters=Array.from(t.check.normalize('NFC')).filter(ch=>/[аеёиоуыэюяáéíóú]/i.test(ch) || 'а́е́и́о́у́ы́э́ю́я́'.normalize('NFC').includes(ch));
         choices=letters.map((ch,i)=>({v:String(i),label:ch.normalize('NFD').replace(/\u0301/g,'').toUpperCase()}));
       }else{$('#casePrompt').textContent='Какую букву вставим в слово?';choices=shuffle([t.letter,...shuffle(['а','о','е','и','я'].filter(v=>v!==t.letter)).slice(0,2)]).map(v=>({v,label:v.toUpperCase()}));}
-      $('#caseOptions').innerHTML=choices.map(c=>`<button class="game-option" data-value="${c.v}">${c.label}</button>`).join('');
+      $('#caseOptions').innerHTML=choices.map(c=>`<button class="game-option" data-value="${c.v}">${c.pic||''}${c.label}</button>`).join('');
       $('#caseFeedback').textContent='';caseHintLevel=0;
     }
     $('#caseOptions').addEventListener('click',e=>{
