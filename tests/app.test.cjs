@@ -63,20 +63,20 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.8.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.9.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.8.0' }) };
+    return { ok: true, json: async () => ({ version: '1.9.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.8.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.9.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.8\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.9\.1/);
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
@@ -220,5 +220,33 @@ test('check words and options show matching pictures everywhere possible', () =>
   w.eval('collectWord("вода́","во́ды","тест"); renderCollection()');
   const coll = d.querySelector('.coll-card');
   assert.ok(coll && coll.querySelector('img'));
+  assert.equal(errors.length, 0);
+});
+test('header names the project, hero shows pictures, tasks explain form vs root', () => {
+  const { w, d, errors } = app();
+  // topbar is the project credit, not the routes blurb
+  assert.match(d.querySelector('.topbar').textContent, /Проект Виктора и Николая Игнатьевых/);
+  assert.ok(!d.querySelector('.topbar').textContent.includes('Два маршрута'));
+  // hero detective card has both pictures
+  const heroImgs = [...d.querySelectorAll('.hero-pics img')];
+  assert.equal(heroImgs.length, 2);
+  assert.ok(heroImgs.every(img => fs.existsSync(img.getAttribute('src'))));
+  // case intro explains form vs root before start
+  assert.match(d.querySelector('#caseIntro').textContent, /форм/i);
+  assert.match(d.querySelector('#caseIntro').textContent, /однокорен/i);
+  // case play shows method tip for the current word
+  click(d, '#caseStart');
+  const tip = d.querySelector('#caseMethod');
+  assert.ok(tip && tip.innerHTML.includes('форм'));
+  // clue task shows method tip too
+  w.eval('startGame(1); game.tasks[0]=clueTasks.find(t=>t.how==="form"); renderTask()');
+  assert.ok(d.querySelector('#gameBody .method-tip').innerHTML.includes('форм'));
+  w.eval('game.tasks[0]=clueTasks.find(t=>t.how==="root"); renderTask()');
+  assert.ok(d.querySelector('#gameBody .method-tip').innerHTML.includes('однокорен'));
+  // chain and final show method tips
+  w.eval('ci=chain.findIndex(t=>t.how==="root"); chainRender()');
+  assert.ok(d.querySelector('#chainMethod').innerHTML.includes('однокорен'));
+  w.eval('fi=fin.findIndex(t=>t.how==="form"); finRender()');
+  assert.ok(d.querySelector('#finalMethod').innerHTML.includes('форм'));
   assert.equal(errors.length, 0);
 });
