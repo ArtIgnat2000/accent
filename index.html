@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.0.0" />
+  <meta name="release-version" content="1.1.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -531,7 +531,7 @@
         </div>
 
         <div class="lab-card" id="chainCard">
-          <div class="lab-meta"><span id="chainCount">Цепочка 1 из 14</span><button class="sound-btn" id="chainSpeak" aria-label="Произнести слово">🔊</button></div>
+          <div class="lab-meta"><span id="chainCount">Цепочка 1</span><button class="sound-btn" id="chainSpeak" aria-label="Произнести слово">🔊</button></div>
           <div class="lb-slots" id="chainSlots"></div>
           <p class="game-prompt" style="text-align:center;margin:6px 0 2px">Собери доказательство: <b>1</b> выбирай проверяющее слово, <b>2</b> смотри ударение, <b>3</b> вписывай букву</p>
           <div class="lab-word" id="chainWord"></div>
@@ -607,7 +607,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.0.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.1.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -747,6 +747,29 @@
       {pair:'дома́шний → дом',answer:'root',why:'Это разные слова, объединённые корнем -дом-.'}
     ];
 
+    // Дополнительные слова с однозначной проверкой: единый источник для игровых режимов.
+    const EXTRA_PRACTICE = [
+      {word:'тр_ва́', letter:'а', check:'тра́вы', other:'трави́нка', distractor:'туча', full:'трава́'},
+      {word:'ст_на́', letter:'е', check:'сте́ны', other:'стено́й', distractor:'стул', full:'стена́'},
+      {word:'р_са́', letter:'о', check:'ро́сы', other:'роси́нка', distractor:'ре́ки', full:'роса́'},
+      {word:'тр_па́', letter:'о', check:'тро́пы', other:'тропи́нка', distractor:'тра́вы', full:'тропа́'},
+      {word:'с_ва́', letter:'о', check:'со́вы', other:'совя́та', distractor:'со́лнце', full:'сова́'},
+      {word:'н_га́', letter:'о', check:'но́ги', other:'ного́й', distractor:'но́с', full:'нога́'},
+      {word:'р_га́', letter:'о', check:'ро́г', other:'рога́ми', distractor:'ро́зы', full:'рога́'},
+      {word:'б_ка́', letter:'о', check:'бо́к', other:'бока́ми', distractor:'ба́нка', full:'бока́'},
+      {word:'в_лна́', letter:'о', check:'во́лны', other:'волно́й', distractor:'вилка', full:'волна́'},
+      {word:'сл_ны́', letter:'о', check:'сло́н', other:'слона́', distractor:'сле́д', full:'слоны́'},
+      {word:'кр_ты́', letter:'о', check:'кро́т', other:'крота́', distractor:'кре́сло', full:'кроты́'},
+      {word:'з_нты́', letter:'о', check:'зо́нт', other:'зонта́', distractor:'зима́', full:'зонты́'}
+    ];
+    EXTRA_PRACTICE.forEach(t=>{
+      const options=[t.check,t.other,t.distractor];
+      clueTasks.push({word:t.word,letter:t.letter,answer:t.check,options,
+        explain:t.check+' — форма слова «'+t.full+'». Под ударением слышим '+t.letter.toUpperCase()+'.'});
+      letterTasks.push({word:t.word,letter:t.letter,check:t.check,method:'форма слова'});
+      methodTasks.push({pair:t.full+' → '+t.check,answer:'form',why:'«'+t.check+'» — другая форма слова «'+t.full+'».'});
+    });
+
     const levelNames = {1:'Остров подсказок',2:'Буквоград',3:'Две тропинки',4:'Финальная экспедиция'};
     let progress;
     try{ progress = JSON.parse(localStorage.getItem('vowelProgress')) || {}; }catch(e){progress={}}
@@ -806,7 +829,7 @@
       const kind=game.level===1?'clue':game.level===2?'letter':game.level===3?'method':task.kind;
       let html='';
       if(kind==='clue'){
-        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">В какой подсказке гласная под ударением?</div><div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>`<button class="game-option" data-value="${o}">${o}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div><div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>`<button class="game-option" data-value="${o}">${o}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else if(kind==='letter'){
         const vowels=shuffle([...new Set([task.letter,...shuffle(['а','о','е','и','я']).filter(x=>x!==task.letter).slice(0,3)])]);
         html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b></div><div class="game-word">${task.word}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
@@ -922,6 +945,8 @@ const CHAIN=[
  {w:'д_ма́шний',letter:'о',check:'до́м',opts:['дома́','дым','до́м'],why:'Дом — однокоренное слово: слышим О.'},
  {w:'п_лево́й',letter:'о',check:'по́ле',opts:['полёт','поля́','по́ле'],why:'По́ле — однокоренное слово: слышим О.'}
 ];
+EXTRA_PRACTICE.forEach(t=>CHAIN.push({w:t.word,letter:t.letter,check:t.check,
+  opts:[t.check,t.other,t.distractor],why:t.check+' — форма слова «'+t.full+'»: под ударением '+t.letter.toUpperCase()+'.'}));
 const ERRS=[
  {say:'Проверяю слово <b>в_да́</b>. Изменяю форму: <b>воды́</b>. Слышу Ы… значит, пишу <b>Ы</b>?',q:'Что не так с проверкой робота?',
   opts:['Под ударением формы оказалась Ы, а проверять надо было О — нужна форма во́ды','Робот выбрал не родственное слово','Всё верно, так и пишем'],ok:0,

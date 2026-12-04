@@ -63,21 +63,48 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.0.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.1.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.0.0' }) };
+    return { ok: true, json: async () => ({ version: '1.1.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.0.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.1.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.0\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.1\.1/);
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
+});
+test('new practice words have consistent answers in each activity', () => {
+  const { w, errors } = app();
+  const extra = w.eval('EXTRA_PRACTICE');
+  assert.equal(extra.length, 12);
+  assert.equal(new Set(extra.map(t => t.word)).size, extra.length);
+  for (const t of extra) {
+    assert.equal(t.word.split('_').length, 2);
+    assert.equal(t.word.replace('_', t.letter), t.full);
+    assert.equal(w.stressedVowel(t.check), t.letter);
+    assert.equal(new Set([t.check,t.other,t.distractor]).size, 3);
+    for (const name of ['clueTasks', 'letterTasks']) {
+      assert.equal(w.eval(`${name}.filter(t=>t.word===${JSON.stringify(t.word)}).length`), 1);
+    }
+    assert.equal(w.eval(`CHAIN.filter(t=>t.w===${JSON.stringify(t.word)}).length`), 1);
+    assert.equal(w.eval(`methodTasks.filter(t=>t.pair===${JSON.stringify(t.full+' → '+t.check)}).length`), 1);
+  }
+  assert.equal(errors.length, 0);
+});
+test('one new word can be solved in the laboratory chain', () => {
+  const { w, d, errors } = app();
+  w.eval('ci=chain.findIndex(t=>t.w==="тр_ва́"); chainRender()');
+  click(d, '#chainOpts button[data-v="тра́вы"]');
+  click(d, '#chainOpts button[data-l="а"]');
+  assert.match(d.querySelector('#chainFb').textContent, /Доказательство собрано/);
+  assert.ok(d.querySelector('#chainNext').classList.contains('show'));
+  assert.equal(errors.length, 0);
 });
