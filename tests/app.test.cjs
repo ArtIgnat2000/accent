@@ -63,12 +63,12 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.12.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.13.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.12.0' }) };
+    return { ok: true, json: async () => ({ version: '1.13.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
@@ -76,10 +76,10 @@ test('release check distinguishes current, newer and unavailable versions', asyn
   assert.ok(d.querySelector('#releaseStatusMini').className.includes('ok'));
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.12.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.13.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.12\.1/);
-  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.12\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.13\.1/);
+  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.13\.1/);
   assert.ok(d.querySelector('#releaseStatusMini').className.includes('stale'));
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
@@ -283,10 +283,21 @@ test('lab bench chips, levers and transforms show pictures with method tips', ()
 
 test('warmup has pictures and lab copy avoids the lever metaphor', () => {
   const { w, d, errors } = app();
-  // Какая подсказка правильная? — main word and options
+  // warmup: clear task, chain, pictures, per-option explanations
   const warm = d.querySelector('#warmup .quiz-card');
   assert.ok(warm.querySelector('img.warmup-pic'));
   assert.equal(d.querySelectorAll('#warmOptions .option img').length, 3);
+  assert.match(d.querySelector('#warmup h2').textContent, /проверит букву/);
+  assert.ok(d.querySelector('.warm-chain'));
+  assert.equal(d.querySelectorAll('.warm-step').length, 3);
+  // wrong option teaches why, then correct closes the chain
+  const fox = [...d.querySelectorAll('#warmOptions .option')].find(b => b.textContent.includes('лиса'));
+  fox.click();
+  assert.match(d.querySelector('#warmFeedback').textContent, /родственник|корень/);
+  const les = d.querySelector('#warmOptions .option[data-correct]');
+  les.click();
+  assert.match(d.querySelector('#warmFeedback').textContent, /л_сно́й → ле́с → Е/);
+  assert.ok(d.querySelector('#warmFeedback').className.includes('good'));
   // no leftover "рычаг" copy in live UI strings
   assert.equal(d.body.innerHTML.includes('рычаг'), false);
   // lab initial and selected prompts name real buttons
