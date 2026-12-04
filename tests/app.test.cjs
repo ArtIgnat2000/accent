@@ -63,12 +63,12 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.11.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.12.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.11.0' }) };
+    return { ok: true, json: async () => ({ version: '1.12.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
@@ -76,10 +76,10 @@ test('release check distinguishes current, newer and unavailable versions', asyn
   assert.ok(d.querySelector('#releaseStatusMini').className.includes('ok'));
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.11.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.12.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.11\.1/);
-  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.11\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.12\.1/);
+  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.12\.1/);
   assert.ok(d.querySelector('#releaseStatusMini').className.includes('stale'));
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
@@ -224,6 +224,7 @@ test('check words and options show matching pictures everywhere possible', () =>
   w.eval('collectWord("вода́","во́ды","тест"); renderCollection()');
   const coll = d.querySelector('.coll-card');
   assert.ok(coll && coll.querySelector('img'));
+  assert.equal(coll.querySelectorAll('img').length, 1);
   assert.equal(errors.length, 0);
 });
 test('header names the project, hero shows pictures, tasks explain form vs root', () => {
@@ -277,5 +278,23 @@ test('lab bench chips, levers and transforms show pictures with method tips', ()
   // wrong lever explains the needed method
   w.eval('labWord=LAB_CHIPS[5]; labRun("form")');
   assert.ok(d.querySelector('#labOut .method-tip').innerHTML.includes('однокорен'));
+  assert.equal(errors.length, 0);
+});
+
+test('warmup has pictures and lab copy avoids the lever metaphor', () => {
+  const { w, d, errors } = app();
+  // Какая подсказка правильная? — main word and options
+  const warm = d.querySelector('#warmup .quiz-card');
+  assert.ok(warm.querySelector('img.warmup-pic'));
+  assert.equal(d.querySelectorAll('#warmOptions .option img').length, 3);
+  // no leftover "рычаг" copy in live UI strings
+  assert.equal(d.body.innerHTML.includes('рычаг'), false);
+  // lab initial and selected prompts name real buttons
+  const labHint = d.querySelector('#lab .hint').textContent;
+  assert.ok(labHint.includes('кнопку'));
+  d.querySelector('.lab-chip').click();
+  assert.match(d.querySelector('#labOut').textContent, /кнопку проверки/);
+  // robot station shows a picture
+  assert.ok(d.querySelector('#robotSay img'));
   assert.equal(errors.length, 0);
 });

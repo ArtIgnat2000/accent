@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.11.0" />
+  <meta name="release-version" content="1.12.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -140,6 +140,8 @@
     .warmup h2{font-size:42px}
     .warmup-tip{display:flex;gap:11px;align-items:flex-start;margin-top:23px;color:var(--muted);font-size:14px}
     .warmup-tip span{font-size:21px}
+    .warmup-pic{display:block;max-width:140px;max-height:110px;object-fit:contain;margin:8px auto 4px}
+    .option img{display:block;width:64px;height:48px;object-fit:contain;margin:0 auto 6px}
     .quiz-card{background:white;border:3px solid var(--ink);border-radius:26px;padding:27px;box-shadow:8px 8px 0 var(--ink)}
     .quiz-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:900}
     .sound-btn{border:2px solid var(--line);background:white;width:39px;height:39px;border-radius:12px;cursor:pointer;font-size:18px}
@@ -367,7 +369,7 @@
         <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
       <div class="header-meta">
-        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.11.0</strong></button>
+        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.12.0</strong></button>
         <span class="release-status-mini" id="releaseStatusMini" role="status" aria-live="polite"></span>
         <div class="progress-mini" title="Пройденные этапы">
           <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
@@ -523,10 +525,11 @@
         <div class="quiz-card">
           <div class="quiz-meta"><span>Пробное дело</span><button class="sound-btn" id="speakWarm" aria-label="Произнести слово лесной">🔊</button></div>
           <div class="quiz-question"><small>Проверь букву Е</small><b>л_сно́й</b></div>
+          <img class="warmup-pic" src="assets/forest.png" alt="Лес">
           <div class="options" id="warmOptions">
-            <button class="option" data-correct="true">ле́с</button>
-            <button class="option">лиса́</button>
-            <button class="option">лесни́к</button>
+            <button class="option" data-correct="true"><img src="assets/forest.png" alt="">ле́с</button>
+            <button class="option"><img src="assets/fox.png" alt="">лиса́</button>
+            <button class="option"><img src="assets/gardener.png" alt="">лесни́к</button>
           </div>
           <div class="warm-feedback" id="warmFeedback" aria-live="polite">Выбери подсказку</div>
         </div>
@@ -574,13 +577,13 @@
 
         <div class="bench">
           <h3>Стол экспериментов</h3>
-          <p class="hint">Выбери слово с пропуском и нажми рычаг — превращение произойдёт на глазах. Это разминка: здесь не нужно отвечать верно.</p>
+          <p class="hint">Выбери слово с пропуском и нажми кнопку ниже — превращение произойдёт на глазах. Это разминка: здесь не нужно отвечать верно.</p>
           <div class="lab-chips" id="labChips"></div>
           <div class="levers">
-            <button class="lever form" id="leverForm"><img class="lever-pic" src="assets/water.png" alt="">🔁 Изменить форму слова<small>то же слово в другой форме: число, падеж</small></button>
-            <button class="lever root" id="leverRoot"><img class="lever-pic" src="assets/forest.png" alt="">🌳 Найти однокоренное<small>родственное слово с общей частью</small></button>
+            <button class="lever form" id="leverForm"><img class="lever-pic" src="assets/water.png" alt="">🔁 Изменить форму<small>то же слово: число, падеж</small></button>
+            <button class="lever root" id="leverRoot"><img class="lever-pic" src="assets/forest.png" alt="">🌳 Найти однокоренное<small>родственник с общим корнем</small></button>
           </div>
-          <div class="lab-out" id="labOut"><p class="lab-cap">Выбери слово и рычаг ↑</p></div>
+          <div class="lab-out" id="labOut"><p class="lab-cap">Выбери слово выше и нажми кнопку проверки</p></div>
         </div>
 
         <div class="lab-card" id="chainCard">
@@ -1161,13 +1164,13 @@ const CHAIN=[
 EXTRA_PRACTICE.forEach(t=>CHAIN.push({w:t.word,letter:t.letter,check:t.check,
   opts:[t.check,t.other,t.distractor],how:'form',full:t.full,why:t.check+' — форма слова «'+t.full+'»: под ударением '+t.letter.toUpperCase()+'.'}));
 const ERRS=[
- {say:'Проверяю слово <b>в_да́</b>. Изменяю форму: <b>воды́</b>. Слышу Ы… значит, пишу <b>Ы</b>?',q:'Что не так с проверкой робота?',
+ {pic:'в_да́',say:'Проверяю слово <b>в_да́</b>. Изменяю форму: <b>воды́</b>. Слышу Ы… значит, пишу <b>Ы</b>?',q:'Что не так с проверкой робота?',
   opts:['Под ударением формы оказалась Ы, а проверять надо было О — нужна форма во́ды','Робот выбрал не родственное слово','Всё верно, так и пишем'],ok:0,
   why:'Проверка работает, только если ударение падает на проверяемую гласную. В форме во́ды под ударением О — пишем О.'},
- {say:'Проверяю слово <b>л_сно́й</b>. Подбираю однокоренное слово: <b>лиса́</b>!',q:'Что не так с проверкой робота?',
+ {pic:'л_сно́й',say:'Проверяю слово <b>л_сно́й</b>. Подбираю однокоренное слово: <b>лиса́</b>!',q:'Что не так с проверкой робота?',
   opts:['Лиса́ и лесно́й не родственные слова — проверка не работает','Ударение стоит правильно','Слово лиса́ слишком длинное'],ok:0,
   why:'Однокоренные слова должны быть родственно: лес, лесно́й, лесник. Лиса́ — совсем другое слово.'},
- {say:'Проверяю слово <b>с_сна́</b>. Изменяю форму: <b>со́сны</b>. Под ударением О — пишем <b>О</b>!',q:'Робот проверил слово. Твой вердикт?',
+ {pic:'с_сна́',say:'Проверяю слово <b>с_сна́</b>. Изменяю форму: <b>со́сны</b>. Под ударением О — пишем <b>О</b>!',q:'Робот проверил слово. Твой вердикт?',
   opts:['Робот прав: со́сны — форма слова сосна, ударение на О','Робот ошибся: со́сны не форма слова сосна','Робот ошибся: ударение упало не на ту гласную'],ok:0,
   why:'Со́сны — действительно форма слова сосна, и ударение упало на О. Здесь робот прав — иногда проверка настоящая!'}
 ];
@@ -1215,7 +1218,7 @@ const FINAL=[
       $('#collCount').textContent=keys.length;
       $('#collEmpty').style.display=keys.length?'none':'block';
       $('#collGrid').innerHTML=keys.map(k=>{const c=progress.collected[k];
-        return `<div class="coll-card">${picTag(k,'opt-pic')}<div class="w">${k}</div><div class="c">проверка: ${c.check}${picTag(c.check,'check-pic')}</div><span class="m">${c.mode}</span></div>`;}).join('');
+        return `<div class="coll-card">${picTag(k,'opt-pic')}<div class="w">${k}</div><div class="c">проверка: ${c.check}</div><span class="m">${c.mode}</span></div>`;}).join('');
     }
 
     /* ===== лаборатория: логика ===== */
@@ -1226,15 +1229,15 @@ const FINAL=[
       const c=e.target.closest('.lab-chip');if(!c)return;
       $$('.lab-chip',labChipBox).forEach(x=>x.classList.remove('on'));c.classList.add('on');
       labWord=LAB_CHIPS[+c.dataset.i];
-      $('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово: <b>'+labWord.w+'</b>. Теперь нажми рычаг ↑</p><div class="method-tip">'+(labWord.t==='form'
+      $('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово: <b>'+labWord.w+'</b>. Теперь нажми кнопку проверки: «Изменить форму» или «Найти однокоренное»</p><div class="method-tip">'+(labWord.t==='form'
         ?'💡 «'+labWord.w+'» проверяется <b>другой формой</b> того же слова.'
         :'💡 «'+labWord.w+'» проверяется <b>однокоренным</b> словом.')+'</div>';
     });
     function labRun(kind){
       if(!labWord){$('#labOut').innerHTML='<p class="lab-cap">Сначала выбери слово ↑</p>';return;}
-      if(kind!==labWord.t){$('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово «'+labWord.w+'» проверяется '+(labWord.t==='form'?'изменением формы':'однокоренным словом')+'. Нажми другой рычаг ↑</p><div class="method-tip">'+(labWord.t==='form'
-        ?'💡 Нужен рычаг <b>формы слова</b>: то же слово в другом числе или падеже.'
-        :'💡 Нужен рычаг <b>однокоренного</b>: родственник с общим корнем.')+'</div>';return;}
+      if(kind!==labWord.t){$('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово «'+labWord.w+'» проверяется '+(labWord.t==='form'?'изменением формы':'однокоренным словом')+'. Нажми другую кнопку проверки</p><div class="method-tip">'+(labWord.t==='form'
+        ?'💡 Нужна кнопка <b>«Изменить форму»</b>: то же слово в другом числе или падеже.'
+        :'💡 Нужна кнопка <b>«Найти однокоренное»</b>: родственник с общим корнем.')+'</div>';return;}
       const check=labWord.check,v=stressedVowel(check);
       const cap=labWord.t==='form'
         ?'«'+labWord.w+'» → «'+check+'»: то же слово в другой форме. Ударение на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.'
@@ -1307,7 +1310,7 @@ const FINAL=[
     function errRender(){
       const t=ERRS[ei];
       $('#errCount').textContent='Случай '+(ei+1)+' из '+ERRS.length;
-      {const bm=String(t.say).match(/<b>([^<]+)<\/b>/);$('#robotSay').innerHTML=(bm?picTag(bm[1].replace(/[«»]/g,''),'robot-pic'):'')+t.say;$('#errQ').textContent=t.q;}
+      {$('#robotSay').innerHTML=(t.pic?picTag(t.pic,'robot-pic'):'')+t.say;$('#errQ').textContent=t.q;}
       $('#errOpts').innerHTML=t.opts.map((o,i)=>`<button class="game-option" data-i="${i}" style="text-align:left">${o}</button>`).join('');
       $('#errFb').className='game-feedback';$('#errFb').textContent='';$('#errNext').classList.remove('show');
     }
