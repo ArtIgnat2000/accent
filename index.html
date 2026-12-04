@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.1.0" />
+  <meta name="release-version" content="1.2.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -182,6 +182,9 @@
     .game-content{width:min(650px,100%)}
     .task-tag{display:inline-block;background:var(--blue-soft);color:#315da9;border-radius:999px;padding:6px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:900}
     .game-prompt{font-size:18px;color:var(--muted);margin:15px 0 4px}
+    .word-picture{display:block;width:clamp(112px,24vw,152px);height:auto;aspect-ratio:1;object-fit:cover;margin:12px auto 6px;border:2px solid var(--line);border-radius:20px;background:var(--cream)}
+    .picture-practice{margin:0 0 22px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:var(--white)}
+    .picture-practice p{margin:4px 0 12px;color:var(--muted)}
     .game-word{font-family:Georgia,serif;font-size:clamp(38px,7vw,56px);font-weight:900;margin:5px 0 21px;letter-spacing:.04em}
     .letter-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
     .letter-btn{border:3px solid var(--ink);background:white;border-radius:17px;min-width:73px;min-height:66px;font-size:29px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
@@ -488,6 +491,7 @@
           <div class="mission-summary"><div class="stars-box"><span>★</span> <b id="starCount">0</b> звёзд</div></div>
         </div>
 
+        <div class="picture-practice"><h3>🖼️ Слова в картинках</h3><p>Четыре коротких задания: картинка помогает представить слово, а букву проверяем ударением.</p><button class="btn btn-secondary" id="startPictures" type="button">Попробовать задания с картинками</button></div>
         <div class="route" id="route">
           <article class="route-card" data-level="1">
             <div class="island-icon">🔎<span class="island-check">✓</span></div><h3>1. Остров подсказок</h3><p>Выбери проверочное слово. 8 заданий.</p><button class="route-start" data-start="1">Начать</button>
@@ -534,6 +538,7 @@
           <div class="lab-meta"><span id="chainCount">Цепочка 1</span><button class="sound-btn" id="chainSpeak" aria-label="Произнести слово">🔊</button></div>
           <div class="lb-slots" id="chainSlots"></div>
           <p class="game-prompt" style="text-align:center;margin:6px 0 2px">Собери доказательство: <b>1</b> выбирай проверяющее слово, <b>2</b> смотри ударение, <b>3</b> вписывай букву</p>
+          <div id="chainPicture"></div>
           <div class="lab-word" id="chainWord"></div>
           <div class="game-options" id="chainOpts" style="margin-top:14px"></div>
           <div class="game-feedback" id="chainFb" style="text-align:center">Можно произнести варианты вслух</div>
@@ -607,7 +612,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.1.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.2.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -803,8 +808,20 @@
     }));
     $('#closeGame').addEventListener('click',()=>$('#gameShell').classList.remove('active'));
 
-    function startGame(level){
-      game={level,index:0,correct:0,answered:false,tasks:[]};
+    // Иллюстрации раскрывают значение слова, но не содержат написанного ответа.
+    const WORD_PICTURES={
+      'г_ра́':{src:'assets/gora.jpg',alt:'Высокая вершина со снегом'},
+      'тр_ва́':{src:'assets/trava.jpg',alt:'Зелёные тонкие листочки на земле'},
+      'с_ва́':{src:'assets/sova.jpg',alt:'Птица с большими глазами на ветке'},
+      'в_лна́':{src:'assets/volna.jpg',alt:'Морская вода с пеной'}
+    };
+    function pictureHtml(word){
+      const image=WORD_PICTURES[word];
+      return image?`<img class="word-picture" src="${image.src}" alt="${image.alt}" width="480" height="480">`:'';
+    }
+    $('#startPictures').addEventListener('click',()=>startGame(1,true));
+    function startGame(level, illustrated=false){
+      game={level,illustrated,index:0,correct:0,answered:false,tasks:[]};
       if(level===1) game.tasks=pick(clueTasks,8).map(x=>({...x,options:shuffle(x.options)}));
       if(level===2) game.tasks=pick(letterTasks,8);
       if(level===3) game.tasks=pick(methodTasks,8);
@@ -815,7 +832,8 @@
           ...pick(methodTasks,3).map(x=>({kind:'method',...x}))
         ]; game.tasks=shuffle(mixed);
       }
-      $('#gameTitle').textContent=levelNames[level];
+      if(illustrated) game.tasks=shuffle(clueTasks.filter(t=>WORD_PICTURES[t.word]).map(t=>({...t,options:shuffle(t.options)})));
+      $('#gameTitle').textContent=illustrated?'Слова в картинках':levelNames[level];
       $('#gameShell').classList.add('active');
       $('#gameShell').scrollIntoView({behavior:'smooth',block:'center'});
       renderTask();
@@ -829,10 +847,10 @@
       const kind=game.level===1?'clue':game.level===2?'letter':game.level===3?'method':task.kind;
       let html='';
       if(kind==='clue'){
-        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div><div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>`<button class="game-option" data-value="${o}">${o}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>`<button class="game-option" data-value="${o}">${o}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else if(kind==='letter'){
         const vowels=shuffle([...new Set([task.letter,...shuffle(['а','о','е','и','я']).filter(x=>x!==task.letter).slice(0,3)])]);
-        html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b></div><div class="game-word">${task.word}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b></div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else {
         html=`<div class="game-content"><span class="task-tag">Определи способ</span><div class="game-prompt">Как получили проверочное слово?</div><div class="game-word">${task.pair}</div><div class="game-options methods"><button class="game-option" data-value="form">🔁 Изменили форму</button><button class="game-option" data-value="root">🌳 Подобрали однокоренное</button></div><div class="game-feedback" id="gameFeedback">Подумай: это то же слово или новое родственное?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       }
@@ -869,6 +887,12 @@
 
     function finishGame(){
       const total=game.tasks.length;
+      if(game.illustrated){
+        $('#meterFill').style.width='100%';$('#gameCount').textContent='Готово!';
+        $('#gameBody').innerHTML=`<div class="finish"><div class="finish-medal">🔎</div><h3>Картинки изучены!</h3><p>Картинка помогла представить слово, а проверить букву помогло ударение.</p><div class="finish-score">С первой попытки: ${game.correct} из ${total}</div><button class="btn btn-primary" id="replayPictures">Попробовать ещё раз</button></div>`;
+        $('#replayPictures').addEventListener('click',()=>startGame(1,true));
+        return;
+      }
       const earned=game.correct===total?3:game.correct>=Math.ceil(total*.75)?2:1;
       if(!progress.completed.includes(game.level)){
         progress.completed.push(game.level);progress.completed.sort();progress.stars=(progress.stars||0)+earned;save();
@@ -1041,6 +1065,7 @@ const FINAL=[
     function chainRender(){
       cStage=0;const t=chain[ci];
       $('#chainCount').textContent='Цепочка '+(ci+1)+' из '+chain.length;
+      $('#chainPicture').innerHTML=pictureHtml(t.w);
       $('#chainWord').innerHTML=wordHtml(t.w);
       chainSlots(null);
       $('#chainOpts').innerHTML=shuffle(t.opts).map(o=>`<button class="game-option" data-v="${o}">${o}</button>`).join('');
@@ -1076,6 +1101,7 @@ const FINAL=[
       ci++;
       if(ci<chain.length){chainRender();return;}
       $('#chainOpts').innerHTML='';$('#chainNext').classList.remove('show');
+      $('#chainPicture').innerHTML='';
       $('#chainCount').textContent='Все '+chain.length+' доказательств собраны!';
       $('#chainFb').className='game-feedback good';$('#chainFb').textContent='Цепочки получаются автоматически? Отлично! Переходи к станции ошибок.';
     });

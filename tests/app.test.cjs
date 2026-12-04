@@ -63,20 +63,20 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.1.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.2.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.1.0' }) };
+    return { ok: true, json: async () => ({ version: '1.2.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.1.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.2.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.1\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.2\.1/);
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /Не удалось проверить/);
@@ -106,5 +106,37 @@ test('one new word can be solved in the laboratory chain', () => {
   click(d, '#chainOpts button[data-l="а"]');
   assert.match(d.querySelector('#chainFb').textContent, /Доказательство собрано/);
   assert.ok(d.querySelector('#chainNext').classList.contains('show'));
+  assert.equal(errors.length, 0);
+});
+test('illustrated practice shows four local images and does not unlock islands', () => {
+  const { w, d, errors } = app();
+  click(d, '#startPictures');
+  const words = [];
+  for (let i = 0; i < 4; i++) {
+    const task = w.eval('game.tasks[game.index]');
+    words.push(task.word);
+    const img = d.querySelector('#gameBody img.word-picture');
+    assert.ok(img && img.getAttribute('alt'));
+    assert.ok(fs.existsSync(img.getAttribute('src')));
+    click(d, `#gameBody button[data-value="${task.answer}"]`);
+    click(d, '#nextTask');
+  }
+  assert.equal(new Set(words).size, 4);
+  assert.match(d.querySelector('#gameBody').textContent, /С первой попытки: 4 из 4/);
+  assert.equal(w.eval('progress.completed.length'), 0);
+  click(d, '#replayPictures');
+  assert.equal(d.querySelector('#gameCount').textContent, '1 / 4');
+  assert.equal(errors.length, 0);
+});
+test('pictures are shown in regular and laboratory tasks only when relevant', () => {
+  const { w, d, errors } = app();
+  w.eval('startGame(1); game.tasks[0]=clueTasks.find(t=>t.word==="г_ра́"); renderTask()');
+  assert.match(d.querySelector('#gameBody img').getAttribute('src'), /gora\.jpg$/);
+  w.eval('game.tasks[0]=clueTasks.find(t=>t.word==="в_да́"); renderTask()');
+  assert.equal(d.querySelector('#gameBody img'), null);
+  w.eval('ci=chain.findIndex(t=>t.w==="с_ва́"); chainRender()');
+  assert.match(d.querySelector('#chainPicture img').getAttribute('src'), /sova\.jpg$/);
+  w.eval('ci=chain.findIndex(t=>t.w==="в_да́"); chainRender()');
+  assert.equal(d.querySelector('#chainPicture img'), null);
   assert.equal(errors.length, 0);
 });
