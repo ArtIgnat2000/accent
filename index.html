@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.3.0" />
+  <meta name="release-version" content="1.4.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -183,6 +183,7 @@
     .task-tag{display:inline-block;background:var(--blue-soft);color:#315da9;border-radius:999px;padding:6px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:900}
     .game-prompt{font-size:18px;color:var(--muted);margin:15px 0 4px}
     .word-picture{display:block;width:auto;height:auto;max-width:min(260px,80%);max-height:220px;object-fit:contain;margin:12px auto 10px}
+    .example-card .word-picture{max-width:130px;max-height:100px;margin:8px auto}
     .picture-practice{margin:0 0 22px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:var(--white)}
     .picture-practice p{margin:4px 0 12px;color:var(--muted)}
     .game-word{font-family:Georgia,serif;font-size:clamp(38px,7vw,56px);font-weight:900;margin:5px 0 21px;letter-spacing:.04em}
@@ -612,7 +613,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand"><span class="brand-mark" aria-hidden="true">А</span><span>Гласный следопыт<br><small style="font-weight:400;color:#cbd8e1">Учимся слышать слово</small></span></div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.3.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span>Релиз <strong id="releaseVersion">1.4.0</strong></span> · <button class="reset-btn" id="checkRelease" type="button">Проверить актуальность</button><br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -826,7 +827,17 @@
       'м_ря́':{src:'assets/sea.png',alt:'Большой водный простор с парусником'},
       'м_рско́й':{src:'assets/sea.png',alt:'Большой водный простор с парусником'},
       'п_ля́':{src:'assets/field.png',alt:'Открытое пространство с травой'},
-      'п_лево́й':{src:'assets/field.png',alt:'Открытое пространство с травой'}
+      'п_лево́й':{src:'assets/field.png',alt:'Открытое пространство с травой'},
+      '_кно́':{src:'assets/window.png',alt:'Четыре стеклянные створки в стене'},
+      'д_ждли́вый':{src:'assets/rain.png',alt:'Капли падают из тучи'},
+      'с_до́вник':{src:'assets/gardener.png',alt:'Человек поливает цветы из лейки'},
+      'с_ды́':{src:'assets/garden.png',alt:'Участок с деревьями и цветами'},
+      'м_сты́':{src:'assets/bridge.png',alt:'Две переправы через реку'},
+      'сл_ды́':{src:'assets/footprints.png',alt:'Отпечатки обуви на земле'},
+      'з_нты́':{src:'assets/umbrella.png',alt:'Два раскрытых предмета для защиты от дождя'},
+      'сл_ны́':{src:'assets/elephants.png',alt:'Два больших животных с хоботами'},
+      'кр_ты́':{src:'assets/moles.png',alt:'Два маленьких зверька возле земляных нор'},
+      'х_лми́стый':{src:'assets/hill.png',alt:'Зелёный округлый возвышающийся склон'}
     };
     function pictureHtml(word){
       const image=WORD_PICTURES[word];
@@ -835,7 +846,8 @@
     const PICTURE_PAIRS={
       'вода́':'в_да́','гора́':'г_ра́','зима́':'з_ма́','поля́':'п_ля́','моря́':'м_ря́',
       'лесно́й':'л_сно́й','морско́й':'м_рско́й','листо́к':'л_сто́к',
-      'полево́й':'п_лево́й','дома́шний':'д_ма́шний'
+      'полево́й':'п_лево́й','дома́шний':'д_ма́шний','окно́':'_кно́',
+      'садо́вник':'с_до́вник','дождли́вый':'д_ждли́вый','следы́':'сл_ды́'
     };
     EXTRA_PRACTICE.forEach(t=>{if(WORD_PICTURES[t.word]) PICTURE_PAIRS[t.full]=t.word;});
     $('#startPictures').addEventListener('click',()=>startGame(1,true));
@@ -953,7 +965,7 @@
     ];
     function renderExamples(filter='all'){
       const list=filter==='all'?examples:examples.filter(x=>x.type===filter);
-      $('#exampleGrid').innerHTML=list.map((x,i)=>`<article class="example-card"><small>${x.type==='form'?'Измени форму':'Найди однокоренное'}</small><div class="example-question">${x.q}</div><div class="example-answer">${x.a}</div><button class="flip-btn" aria-expanded="false">Показать ответ</button></article>`).join('');
+      $('#exampleGrid').innerHTML=list.map((x,i)=>`<article class="example-card"><small>${x.type==='form'?'Измени форму':'Найди однокоренное'}</small>${pictureHtml(x.q)}<div class="example-question">${x.q}</div><div class="example-answer">${x.a}</div><button class="flip-btn" aria-expanded="false">Показать ответ</button></article>`).join('');
       $$('.flip-btn',$('#exampleGrid')).forEach(btn=>btn.addEventListener('click',()=>{
         const card=btn.closest('.example-card'),open=card.classList.toggle('open');
         btn.textContent=open?'Спрятать ответ':'Показать ответ';btn.setAttribute('aria-expanded',open);
