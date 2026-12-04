@@ -39,7 +39,7 @@ test('case tracks mistakes and hints, persists and clears review after independe
   assert.equal(reload.d.querySelector('#reviewStart').hidden, true);
   assert.equal(errors.length, 0); assert.equal(reload.errors.length, 0);
 });
-test('third island accepts method answers and scores only first attempts', () => {
+test('step 3 accepts method answers and scores only first attempts', () => {
   const { w, d, errors } = app();
   w.startGame(3);
   const answer = w.eval('game.tasks[game.index].answer');
@@ -52,8 +52,9 @@ test('third island accepts method answers and scores only first attempts', () =>
   assert.match(d.querySelector('#gameBody').textContent, /С первой попытки: 7 из 8/);
   assert.equal(errors.length, 0);
 });
-test('laboratory final does not count corrected errors as independent', () => {
+test('final does not count corrected errors as independent', () => {
   const { w, d, errors } = app();
+  w.startFinal();
   const task = w.eval('fin[fi]');
   const wrong = [...d.querySelectorAll('#finalOpts button')].find(b => b.dataset.v !== task.check);
   wrong.click(); click(d, `#finalOpts button[data-v="${task.check}"]`);
@@ -63,12 +64,12 @@ test('laboratory final does not count corrected errors as independent', () => {
 });
 test('release check distinguishes current, newer and unavailable versions', async () => {
   const { w, d } = app();
-  assert.equal(d.querySelector('#releaseVersion').textContent, '1.13.0');
+  assert.equal(d.querySelector('#releaseVersion').textContent, '1.14.0');
   let url;
   w.fetch = async (input, options) => {
     url = input;
     assert.equal(options.cache, 'no-store');
-    return { ok: true, json: async () => ({ version: '1.13.0' }) };
+    return { ok: true, json: async () => ({ version: '1.14.0' }) };
   };
   await w.checkRelease();
   assert.match(d.querySelector('#releaseStatus').textContent, /актуальная/);
@@ -76,10 +77,10 @@ test('release check distinguishes current, newer and unavailable versions', asyn
   assert.ok(d.querySelector('#releaseStatusMini').className.includes('ok'));
   assert.equal(url.pathname, '/version.json');
   assert.ok(url.searchParams.has('check'));
-  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.13.1' }) });
+  w.fetch = async () => ({ ok: true, json: async () => ({ version: '1.14.1' }) });
   await w.checkRelease();
-  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.13\.1/);
-  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.13\.1/);
+  assert.match(d.querySelector('#releaseStatus').textContent, /Доступен релиз 1\.14\.1/);
+  assert.match(d.querySelector('#releaseStatusMini').textContent, /1\.14\.1/);
   assert.ok(d.querySelector('#releaseStatusMini').className.includes('stale'));
   w.fetch = async () => { throw Error('offline'); };
   await w.checkRelease();
@@ -103,18 +104,19 @@ test('new practice words have consistent answers in each activity', () => {
   }
   assert.equal(errors.length, 0);
 });
-test('one new word can be solved in the laboratory chain', () => {
+test('one new word can be solved as a final chain', () => {
   const { w, d, errors } = app();
-  w.eval('ci=chain.findIndex(t=>t.w==="тр_ва́"); chainRender()');
-  click(d, '#chainOpts button[data-v="тра́вы"]');
-  click(d, '#chainOpts button[data-l="а"]');
-  assert.match(d.querySelector('#chainFb').textContent, /Доказательство собрано/);
-  assert.ok(d.querySelector('#chainNext').classList.contains('show'));
+  w.startFinal();
+  w.eval('fi=fin.findIndex(t=>t.w==="с_ды́"); finRender()');
+  click(d, '#finalOpts button[data-v="са́д"]');
+  click(d, '#finalOpts button[data-l="а"]');
+  assert.match(d.querySelector('#finalFb').textContent, /форма|слышим/);
+  assert.ok(d.querySelector('#finalNext').classList.contains('show'));
   assert.equal(errors.length, 0);
 });
-test('illustrated practice shows eight local images and does not unlock islands', () => {
+test('illustrated step shows eight local images and advances the path', () => {
   const { w, d, errors } = app();
-  click(d, '#startPictures');
+  w.startGame(5);
   const words = [];
   for (let i = 0; i < 8; i++) {
     const task = w.eval('game.tasks[game.index]');
@@ -127,8 +129,8 @@ test('illustrated practice shows eight local images and does not unlock islands'
   }
   assert.equal(new Set(words).size, 8);
   assert.match(d.querySelector('#gameBody').textContent, /С первой попытки: 8 из 8/);
-  assert.equal(w.eval('progress.completed.length'), 0);
-  click(d, '#replayPictures');
+  assert.equal(w.eval('progress.completed.join()'), '5');
+  click(d, '#replayGame');
   assert.equal(d.querySelector('#gameCount').textContent, '1 / 8');
   assert.equal(errors.length, 0);
 });
@@ -139,10 +141,10 @@ test('pictures are shown in regular and laboratory tasks only when relevant', ()
   w.eval('delete WORD_PICTURES["б_ка́"]; game.tasks[0]=clueTasks.find(t=>t.word==="б_ка́"); renderTask()');
   // options may still carry check-word pictures; the main word slot itself has no source
   assert.equal(d.querySelector('#gameBody .word-picture'), null);
-  w.eval('ci=chain.findIndex(t=>t.w==="с_ва́"); chainRender()');
-  assert.match(d.querySelector('#chainPicture img').getAttribute('src'), /sova\.png$/);
-  w.eval('ci=chain.findIndex(t=>t.w==="б_ка́"); chainRender()');
-  assert.equal(d.querySelector('#chainPicture img'), null);
+  w.eval('fi=fin.findIndex(t=>t.w==="с_ды́"); finRender()');
+  assert.match(d.querySelector('#finalPicture img').getAttribute('src'), /garden\.png$/);
+  w.eval('fi=fin.findIndex(t=>t.w==="м_сты́"); delete WORD_PICTURES["м_сты́"]; finRender()');
+  assert.equal(d.querySelector('#finalPicture img'), null);
   assert.equal(errors.length, 0);
 });
 test('all five detective case words display the right picture and no answer text', () => {
@@ -204,17 +206,12 @@ test('check words and options show matching pictures everywhere possible', () =>
   assert.equal(pairImgs.length, 2);
   assert.match(pairImgs[0].getAttribute('src'), /water\.png$/);
   assert.match(pairImgs[1].getAttribute('src'), /water\.png$/);
-  // chain and final option buttons include pictures
-  w.eval('ci=0; chainRender()');
-  assert.ok(d.querySelectorAll('#chainOpts .game-option img').length >= 1);
+  // final option buttons include pictures
   w.eval('fi=0; finRender()');
   assert.ok(d.querySelectorAll('#finalOpts .game-option img').length >= 1);
   // case stage 0 options include pictures
   click(d, '#caseStart');
   assert.ok(d.querySelectorAll('#caseOptions .game-option img').length >= 1);
-  // lab pair shows both pictures
-  w.eval('labWord=LAB_CHIPS[0]; labRun("form")');
-  assert.equal(d.querySelectorAll('#labOut .lab-pair img').length, 2);
   // example answer reveals check word picture on flip
   w.eval("renderExamples()");
   const card = d.querySelector('.example-card');
@@ -248,40 +245,12 @@ test('header names the project, hero shows pictures, tasks explain form vs root'
   assert.ok(d.querySelector('#gameBody .method-tip').innerHTML.includes('форм'));
   w.eval('game.tasks[0]=clueTasks.find(t=>t.how==="root"); renderTask()');
   assert.ok(d.querySelector('#gameBody .method-tip').innerHTML.includes('однокорен'));
-  // chain and final show method tips
-  w.eval('ci=chain.findIndex(t=>t.how==="root"); chainRender()');
-  assert.ok(d.querySelector('#chainMethod').innerHTML.includes('однокорен'));
+  // final shows method tips
   w.eval('fi=fin.findIndex(t=>t.how==="form"); finRender()');
   assert.ok(d.querySelector('#finalMethod').innerHTML.includes('форм'));
   assert.equal(errors.length, 0);
 });
-test('lab bench chips, levers and transforms show pictures with method tips', () => {
-  const { w, d, errors } = app();
-  // every chip carries a picture
-  const chips = [...d.querySelectorAll('.lab-chip')];
-  assert.ok(chips.length >= 11);
-  for (const chip of chips) {
-    const img = chip.querySelector('img');
-    assert.ok(img && fs.existsSync(img.getAttribute('src')), chip.textContent);
-  }
-  // levers have illustrative pictures
-  assert.ok(d.querySelector('#leverForm img'));
-  assert.ok(d.querySelector('#leverRoot img'));
-  // selecting a chip shows the word picture and method tip
-  d.querySelector('.lab-chip').click();
-  assert.ok(d.querySelector('#labOut .lead-pic'));
-  assert.ok(d.querySelector('#labOut .method-tip'));
-  // correct lever shows both pictures of the pair
-  w.eval('labWord=LAB_CHIPS[0]; labRun("form")');
-  assert.equal(d.querySelectorAll('#labOut .lab-pair img').length, 2);
-  assert.ok(d.querySelector('#labOut .method-tip').innerHTML.includes('форм'));
-  // wrong lever explains the needed method
-  w.eval('labWord=LAB_CHIPS[5]; labRun("form")');
-  assert.ok(d.querySelector('#labOut .method-tip').innerHTML.includes('однокорен'));
-  assert.equal(errors.length, 0);
-});
-
-test('warmup has pictures and lab copy avoids the lever metaphor', () => {
+test('warmup has pictures and explains the verification method', () => {
   const { w, d, errors } = app();
   // warmup: clear task, chain, pictures, per-option explanations
   const warm = d.querySelector('#warmup .quiz-card');
@@ -300,12 +269,78 @@ test('warmup has pictures and lab copy avoids the lever metaphor', () => {
   assert.ok(d.querySelector('#warmFeedback').className.includes('good'));
   // no leftover "рычаг" copy in live UI strings
   assert.equal(d.body.innerHTML.includes('рычаг'), false);
-  // lab initial and selected prompts name real buttons
-  const labHint = d.querySelector('#lab .hint').textContent;
-  assert.ok(labHint.includes('кнопку'));
-  d.querySelector('.lab-chip').click();
-  assert.match(d.querySelector('#labOut').textContent, /кнопку проверки/);
   // robot station shows a picture
   assert.ok(d.querySelector('#robotSay img'));
   assert.equal(errors.length, 0);
+});
+
+test('single linear path unlocks next step only after finishing previous', () => {
+  const { w, d, errors } = app();
+  const cards = () => [...d.querySelectorAll('.route-card')];
+  const unlocked = () => cards().map(c => !c.classList.contains('locked'));
+  // only the first step is open; no competing route choice exists
+  assert.deepEqual(unlocked(), [true,false,false,false,false,false]);
+  assert.equal(d.querySelectorAll('#routes, .routes-sec, .route-choice').length, 0);
+  assert.equal(d.body.textContent.includes('Выбери, как учиться'), false);
+  // finishing step 1 opens step 2 and moves the progress counter
+  w.startGame(1);
+  for (let i = 0; i < 8; i++) {
+    const task = w.eval('game.tasks[game.index]');
+    click(d, `#gameBody button[data-value="${task.answer}"]`);
+    click(d, '#nextTask');
+  }
+  assert.equal(w.eval('progress.completed.join()'), '1');
+  assert.match(d.querySelector('#miniProgressText').textContent, /1 из 6/);
+  assert.deepEqual(unlocked(), [true,true,false,false,false,false]);
+  assert.ok(cards()[1].classList.contains('next'));
+  // the victory screen offers the next step directly
+  click(d, '#continueGame');
+  assert.equal(w.eval('game.level'), 2);
+  // the locked step cannot be started by clicking its button
+  const lockedBtn = d.querySelector('.route-start[data-start="4"]');
+  lockedBtn.click();
+  assert.equal(w.eval('game.level'), 2);
+  assert.equal(errors.length, 0);
+});
+test('robot, pictures and final steps close the path', () => {
+  const { w, d, errors } = app();
+  w.eval("progress.completed=[1,2,3]; updateProgress()");
+  // robot step: answer all three cases and continue to pictures
+  w.eval('startRobot()');
+  for (let i = 0; i < 3; i++) {
+    click(d, `#errOpts button[data-i="0"]`);
+    click(d, '#errNext');
+  }
+  assert.equal(w.eval('progress.completed.join()'), '1,2,3,4');
+  click(d, '#errContinue');
+  assert.equal(w.eval('game.level'), 5);
+  // pictures step completes and opens the final
+  for (let i = 0; i < 8; i++) {
+    const task = w.eval('game.tasks[game.index]');
+    click(d, `#gameBody button[data-value="${task.answer}"]`);
+    click(d, '#nextTask');
+  }
+  assert.equal(w.eval('progress.completed.join()'), '1,2,3,4,5');
+  click(d, '#continueGame');
+  assert.equal(d.querySelector('#finalCard').hidden, false);
+  // final run ends with a diploma and the whole-path achievement
+  for (let i = 0; i < 8; i++) {
+    const task = w.eval('fin[fi]');
+    click(d, `#finalOpts button[data-v="${task.check}"]`);
+    click(d, `#finalOpts button[data-l="${task.letter}"]`);
+    click(d, '#finalNext');
+  }
+  assert.equal(w.eval('progress.completed.join()'), '1,2,3,4,5,6');
+  assert.ok(w.eval('progress.ach').includes('route'));
+  assert.equal(d.querySelector('#certCard').hidden, false);
+  assert.equal(errors.length, 0);
+});
+test('old route progress is migrated to the single path', () => {
+  const { w, d } = app(JSON.stringify({ completed: [1,2,3,4], stars: 9, collected: {}, ach: [], review: [] }));
+  assert.equal(w.eval('progress.completed.join()'), '1,2,3,6');
+  assert.equal(d.querySelectorAll('.progress-dots i').length, 6);
+  assert.match(d.querySelector('#miniProgressText').textContent, /4 из 6/);
+  const reload = app(JSON.stringify({ completed: [5], stars: 2 }));
+  assert.equal(reload.w.eval('progress.completed.join()'), '5');
+  assert.equal(reload.d.querySelector('.route-card[data-level="5"]').classList.contains('locked'), true);
 });

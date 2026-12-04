@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.13.0" />
+  <meta name="release-version" content="1.14.0" />
   <meta name="theme-color" content="#f7c94b" />
-  <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
+  <title>Гласный следопыт — тренажёр по безударным гласным для 2 класса</title>
   <style>
     :root{
       --ink:#17324d;
@@ -21,7 +21,6 @@
       --teal-soft:#daf4ee;
       --blue:#5b8def;
       --blue-soft:#e3edff;
-      --purple:#7259c9;
       --line:#dce5e8;
       --white:#fff;
       --shadow:0 10px 0 rgba(23,50,77,.08);
@@ -170,20 +169,24 @@
     .mission-summary{display:flex;align-items:center;gap:12px}
     .stars-box{background:white;border:2px solid var(--ink);border-radius:15px;padding:9px 14px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
     .stars-box span{color:var(--yellow-dark)}
-    .route{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
-    .route:before{content:"";position:absolute;left:7%;right:7%;top:58px;border-top:4px dashed #b8c9ca;z-index:0}
-    .route-card{position:relative;z-index:1;background:white;border:2px solid var(--ink);border-radius:21px;padding:18px 17px 17px;box-shadow:var(--shadow-small);min-height:225px;display:flex;flex-direction:column}
-    .route-card.locked{filter:grayscale(.75);opacity:.63}
-    .route-card.done{border-color:var(--teal-dark);box-shadow:5px 5px 0 var(--teal)}
-    .island-icon{width:78px;height:78px;margin:0 auto 12px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:35px;position:relative}
+    .route{position:relative;display:flex;flex-direction:column;gap:11px;margin:0 0 26px;padding:0;list-style:none}
+    .route:before{content:"";position:absolute;left:44px;top:32px;bottom:32px;border-left:4px dashed #b8c9ca;z-index:0}
+    .route-card{position:relative;z-index:1;display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:16px;background:white;border:2px solid var(--ink);border-radius:19px;padding:13px 17px;box-shadow:var(--shadow-small)}
+    .route-card.locked{filter:grayscale(.7);opacity:.62}
+    .route-card.next{border-color:var(--teal-dark);box-shadow:0 0 0 4px rgba(33,139,131,.16),var(--shadow-small)}
+    .route-card.next .route-start{background:var(--teal-dark)}
+    .route-card.done{border-color:var(--teal-dark);box-shadow:4px 4px 0 var(--teal)}
+    .island-icon{width:52px;height:52px;margin:0 auto;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:25px;position:relative}
     .route-card:nth-child(2) .island-icon{background:var(--coral-soft)}
     .route-card:nth-child(3) .island-icon{background:var(--teal-soft)}
     .route-card:nth-child(4) .island-icon{background:var(--blue-soft)}
-    .island-check{position:absolute;right:-4px;bottom:0;background:var(--teal);color:white;width:25px;height:25px;border-radius:50%;border:2px solid var(--ink);font-size:14px;display:none;place-items:center}
+    .route-card:nth-child(5) .island-icon{background:#ece5fb}
+    .route-card:nth-child(6) .island-icon{background:var(--cream)}
+    .island-check{position:absolute;right:-6px;bottom:-4px;background:var(--teal);color:white;width:21px;height:21px;border-radius:50%;border:2px solid var(--ink);font-size:12px;display:none;place-items:center}
     .route-card.done .island-check{display:grid}
-    .route-card h3{font-size:18px;margin:0 0 5px;text-align:center}
-    .route-card p{font-size:13px;color:var(--muted);margin:0 0 14px;text-align:center;flex:1}
-    .route-start{border:0;background:var(--ink);color:white;border-radius:12px;padding:10px;font-weight:900;cursor:pointer;width:100%}
+    .route-card h3{font-size:17px;margin:0 0 3px}
+    .route-card p{font-size:13px;color:var(--muted);margin:0}
+    .route-start{border:0;background:var(--ink);color:white;border-radius:12px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
     .route-start:hover{background:var(--teal-dark)}
     .route-card.locked .route-start{cursor:not-allowed;background:#8c9aa5}
     .route-start .lock{margin-right:4px}
@@ -217,8 +220,6 @@
     .word-chain img{max-width:64px;max-height:48px;object-fit:contain;vertical-align:middle;margin-left:6px}
     .robot-pic{float:right;margin:0 0 6px 10px;max-width:84px;max-height:64px;object-fit:contain}
     .example-card .word-picture{max-width:130px;max-height:100px;margin:8px auto}
-    .picture-practice{margin:0 0 22px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:var(--white)}
-    .picture-practice p{margin:4px 0 12px;color:var(--muted)}
     .game-word{font-family:Georgia,serif;font-size:clamp(38px,7vw,56px);font-weight:900;margin:5px 0 21px;letter-spacing:.04em}
     .letter-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
     .letter-btn{border:3px solid var(--ink);background:white;border-radius:17px;min-width:73px;min-height:66px;font-size:29px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
@@ -285,45 +286,12 @@
     .reset-btn{border:1px solid #7890a4;color:#dbe5ed;background:transparent;border-radius:10px;padding:8px 11px;font-size:12px;cursor:pointer;margin-top:8px}
 
 
-    /* ===== merged site: routes, lab, collection ===== */
-    .routes-sec{padding:50px 0 6px}
-    .routes-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .route-choice{background:white;border:3px solid var(--ink);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow-small);display:flex;gap:16px;align-items:flex-start}
-    .route-choice .emo{font-size:40px;line-height:1}
-    .route-choice h3{margin:0 0 6px;font-size:21px}
-    .route-choice p{margin:0 0 13px;color:var(--muted);font-size:14px}
-    .route-choice .tagline{display:inline-block;background:var(--teal-soft);border:2px solid var(--teal-dark);color:var(--teal-dark);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;margin-bottom:9px}
-    .route-choice.lab-choice .tagline{background:#ece5fb;border-color:var(--purple);color:var(--purple)}
-    .lab-sec{background:#f4f0fd;border-top:2px solid #ddd0f6;border-bottom:2px solid #ddd0f6}
-    .lab-sec .kicker{color:var(--purple)}
-    .bench{background:white;border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:var(--shadow-small);margin-bottom:26px}
-    .bench h3{margin:0 0 4px;font-size:19px}
-    .bench .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
-    .lab-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-    .lab-chip{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:6px 12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:74px}
-    .lab-chip img{display:block;width:52px;height:40px;object-fit:contain}
-    .lab-chip.on{border-color:var(--purple);color:var(--purple);background:#ece5fb}
-    .lever .lever-pic{float:right;width:44px;height:36px;object-fit:contain;margin:0 0 4px 8px}
-    .lab-out .lead-pic{display:block;max-width:110px;max-height:88px;object-fit:contain;margin:0 auto 6px}
-    .levers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-    .lever{border:2px solid var(--ink);border-radius:15px;padding:12px 16px;font-weight:900;cursor:pointer;text-align:left;box-shadow:3px 3px 0 var(--ink)}
-    .lever small{display:block;font-weight:700;color:var(--muted);font-size:12px;margin-top:3px}
-    .lever.form{background:var(--teal-soft)} .lever.root{background:var(--cream)}
-    .lever:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
-    .lab-out{margin-top:16px;background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;min-height:96px}
-    .lab-pair{font-family:Georgia,serif;font-size:31px;font-weight:900;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
-    .lab-pair .arr{color:var(--coral)}
-    .lab-pair .hot{color:var(--coral);animation:glowlb 1.1s ease 2}
-    @keyframes glowlb{50%{transform:scale(1.15);text-shadow:0 0 18px rgba(247,201,75,.9)}}
-    .lab-cap{color:var(--muted);font-size:14px;margin:10px 0 0}
+    /* ===== merged site: single path, lab, collection ===== */
     .lab-card{background:white;border:3px solid var(--ink);border-radius:26px;padding:24px;box-shadow:8px 8px 0 var(--ink);margin-bottom:26px}
     .lab-card[hidden]{display:none}
+    .lab-card{background:linear-gradient(180deg,#fff,#f4f0fd)}
+    #finalOpts .game-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
     .lab-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-    .lb-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-    .lb-slot{border:2px dashed var(--line);border-radius:13px;padding:8px 10px;text-align:center;font-size:12px;color:var(--muted);font-weight:800}
-    .lb-slot b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
-    .lb-slot.done{border-style:solid;border-color:var(--teal);color:var(--teal-dark)} .lb-slot.done b{color:var(--teal-dark)}
-    .lb-slot.now{border-color:var(--yellow-dark);color:var(--yellow-dark);box-shadow:0 0 0 3px rgba(247,201,75,.25)}
     .lab-word{font-family:Georgia,serif;font-size:clamp(36px,6vw,50px);font-weight:900;text-align:center;margin:6px 0 4px}
     .lab-word .gap{display:inline-block;min-width:30px;border-bottom:5px solid var(--coral);height:44px;vertical-align:bottom}
     .robot-line{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:2px solid var(--yellow-dark);border-radius:16px;padding:13px 15px;margin:12px 0;font-size:15px}
@@ -343,23 +311,23 @@
     .parents-card{margin-top:30px;background:white;border:2px solid var(--line);border-radius:18px;padding:18px 20px;font-size:14px;color:var(--muted);line-height:1.6}
     .parents-card b{color:var(--ink)}
     .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:white;border-radius:14px;padding:12px 20px;font-weight:900;z-index:120;box-shadow:0 8px 24px rgba(23,50,77,.35)}
-    @media(max-width:920px){.routes-grid,.levers{grid-template-columns:1fr}.coll-grid{grid-template-columns:repeat(2,1fr)}.lb-slots{grid-template-columns:1fr}}
+    @media(max-width:920px){.coll-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:920px){
       .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:16px 24px;flex-direction:column;align-items:flex-start}
       .nav-links.open{display:flex}.menu-button{display:block}.progress-mini{margin-left:auto}.header-meta{gap:8px;flex-wrap:wrap;justify-content:flex-end}.release-chip{font-size:11px;padding:4px 8px}.release-status-mini{max-width:140px}
       .hero-grid{grid-template-columns:1fr;gap:50px}.hero-text{text-align:center}.hero-copy{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-note{justify-content:center}.detective-card{width:min(520px,100%);margin:auto}
       .secret-board{grid-template-columns:1fr}.tabs{border-right:0;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tabs h3,.tab-summary{display:none}.tab{margin:0;padding:10px;font-size:13px}.tab .num{display:none}
-      .warmup-wrap{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,1fr)}.route:before{display:none}.card-grid{grid-template-columns:repeat(3,1fr)}
+      .warmup-wrap{grid-template-columns:1fr}.route-card{grid-template-columns:60px 1fr auto;gap:11px}.card-grid{grid-template-columns:repeat(4,1fr)}
     }
     @media(max-width:670px){
       .container{width:min(100% - 24px,1120px)}.topbar{font-size:11px}.nav{height:66px}.brand{font-size:17px}.brand-mark{width:37px;height:37px}.progress-mini{display:none}.nav-links{top:66px}
       .hero{padding:49px 0 63px}.eyebrow{font-size:11px}h1{font-size:43px}.hero-copy{font-size:16px}.actions .btn{width:100%}.detective-card{padding:22px 19px}.mascot{width:82px}.mystery-word{font-size:41px}
       section{padding:61px 0}.section-head{display:block}.mini-stamp{display:inline-block;margin-top:16px}.lesson-panel{padding:25px 19px}.tabs{padding:11px}.tab{justify-content:center;text-align:center}.steps{grid-template-columns:1fr}.step{min-height:0}.step:not(:last-child):after{content:"↓";top:auto;bottom:-19px;right:calc(50% - 12px)}.word-chain{font-size:17px;display:block;text-align:center}.word-chain .arrow{display:inline-block;margin:0 6px}.formula-strip{grid-template-columns:auto 1fr}.formula{grid-column:1/-1;text-align:center}
       .warmup-wrap{gap:29px}.warmup h2{font-size:35px}.quiz-card{padding:20px 15px}.options{grid-template-columns:1fr}
-      .route{grid-template-columns:1fr 1fr;gap:11px}.route-card{padding:13px 11px;min-height:218px}.island-icon{width:66px;height:66px;font-size:30px}.game-body{padding:27px 14px}.game-options{grid-template-columns:1fr}.game-word{font-size:41px}.card-grid{grid-template-columns:repeat(2,1fr)}
+      .route:before{display:none}.route-card{grid-template-columns:50px 1fr;gap:11px;padding:12px}.route-card h3{font-size:16px}.route-start{grid-column:1/-1;padding:9px;font-size:14px}.island-icon{width:44px;height:44px;font-size:22px;margin:0}.game-body{padding:27px 14px}.game-options{grid-template-columns:1fr}.game-word{font-size:41px}.card-grid{grid-template-columns:repeat(2,1fr)}
       .mistake-card{grid-template-columns:1fr;padding:22px}.versus{margin:auto;width:43px;height:43px}.footer-grid{display:block}.footer-note{text-align:left;margin-top:19px}.footer-sign{margin-top:18px}.release-status-mini{display:none}
     }
-    @media(max-width:410px){.route{grid-template-columns:1fr}.route-card{min-height:auto}.card-grid{grid-template-columns:1fr}.library-controls{width:100%;display:grid;grid-template-columns:1fr 1fr}.lib-tab:last-child{grid-column:1/-1}.tabs{grid-template-columns:1fr}.tab{min-height:44px}}
+    @media(max-width:410px){.route-card{grid-template-columns:1fr auto}.route-card p{display:none}.card-grid{grid-template-columns:1fr}.library-controls{width:100%;display:grid;grid-template-columns:1fr 1fr}.lib-tab:last-child{grid-column:1/-1}.tabs{grid-template-columns:1fr}.tab{min-height:44px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -375,13 +343,13 @@
         Гласный следопыт
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
-        <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
+        <a href="#rule">Правило</a><a href="#mission">Практикум</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
       <div class="header-meta">
-        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.13.0</strong></button>
+        <button class="release-chip" id="checkRelease" type="button" title="Проверить, не вышел ли новый релиз">Релиз <strong id="releaseVersion">1.14.0</strong></button>
         <span class="release-status-mini" id="releaseStatusMini" role="status" aria-live="polite"></span>
         <div class="progress-mini" title="Пройденные этапы">
-          <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
+          <span id="miniProgressText">0 из 6</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
       <button class="menu-button" id="menuButton" aria-label="Открыть меню" aria-expanded="false">≡</button>
@@ -399,7 +367,7 @@
             <a class="btn btn-primary" href="#case">Начать дело <span aria-hidden="true">→</span></a>
             <a class="btn btn-secondary" href="#rule">Сначала узнать правило</a>
           </div>
-          <div class="hero-note"><b>✓</b> Два маршрута: экспедиция (30+ примеров) и лаборатория (цепочки доказательств)</div>
+          <div class="hero-note"><b>✓</b> Один понятный путь: правило → дело → шесть шагов практики с картинками и наградами</div>
         </div>
         <div class="detective-card" aria-label="Пример проверки слова вода">
           <span class="tape"></span>
@@ -437,33 +405,6 @@
           <div id="casePlay" hidden><p id="caseCount"></p><div id="casePicture"></div><div class="game-word" id="caseWord"></div><div class="method-tip" id="caseMethod"></div><p id="casePrompt"></p><div class="game-options" id="caseOptions"></div><p class="game-feedback" id="caseFeedback" aria-live="polite"></p><button class="btn btn-secondary" id="caseHint">Подсказка</button> <button class="btn btn-primary" id="caseNext" hidden>Дальше →</button></div>
         </div>
       </div>
-    </section>
-
-    <section class="routes-sec" id="routes">
-      <div class="container">
-        <div class="section-head" style="margin-bottom:20px">
-          <div><span class="kicker">Два маршрута</span><h2 style="font-size:clamp(28px,3.6vw,40px)">Выбери, как учиться сегодня</h2>
-          <p class="section-sub">Оба маршрута учат одному правилу, но по-разному. Можно чередовать: отработка и понимание.</p></div>
-        </div>
-        <div class="routes-grid">
-          <article class="route-choice">
-            <div class="emo">🦊</div>
-            <div><span class="tagline">Маршрут 1 · Экспедиция</span>
-            <h3>Тренажёр-отработка</h3>
-            <p>4 острова и 30+ примеров: выбирай подсказку и вписывай букву. Быстрый темп, звёзды за прохождение.</p>
-            <a class="btn btn-primary" href="#mission">В экспедицию →</a></div>
-          </article>
-          <article class="route-choice lab-choice">
-            <div class="emo">🤖</div>
-            <div><span class="tagline">Маршрут 2 · Лаборатория</span>
-            <h3>Лаборатория доказательств</h3>
-            <p>Собирай цепочку сам: проверяющее слово → ударение → буква. Плюс станция «поймай ошибку робота» и секретное дело с дипломом.</p>
-            <a class="btn btn-secondary" href="#lab">В лабораторию →</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     </section>
 
     <section class="secret" id="rule">
@@ -557,65 +498,38 @@
     <section class="mission" id="mission">
       <div class="container">
         <div class="section-head">
-          <div><span class="kicker">Игровой маршрут</span><h2>Экспедиция за гласными</h2><p class="section-sub">Проходи острова по порядку. Ошибка — не страшно: можно подумать и ответить ещё раз.</p></div>
+          <div><span class="kicker">Шесть понятных шагов</span><h2>Практикум следопыта</h2><p class="section-sub">Проходи шаги по порядку, сверху вниз. Ошибка — не страшно: можно подумать и ответить ещё раз. Начни с первого шага, и путь откроется сам.</p></div>
           <div class="mission-summary"><div class="stars-box"><span>★</span> <b id="starCount">0</b> звёзд</div></div>
         </div>
 
-        <div class="picture-practice"><h3>🖼️ Слова в картинках</h3><p>Восемь заданий с картинками: представь слово и проверь букву ударением. При повторе слова меняются.</p><button class="btn btn-secondary" id="startPictures" type="button">Попробовать задания с картинками</button></div>
         <div class="route" id="route">
           <article class="route-card" data-level="1">
-            <div class="island-icon">🔎<span class="island-check">✓</span></div><h3>1. Остров подсказок</h3><p>Выбери проверочное слово. 8 заданий.</p><button class="route-start" data-start="1">Начать</button>
+            <div class="island-icon">🔎<span class="island-check">✓</span></div><div><h3>1. Найди проверочное слово</h3><p>Выбери слово, где пропускная гласная — под ударением. 8 заданий.</p></div><button class="route-start" data-start="1">Начать</button>
           </article>
           <article class="route-card locked" data-level="2">
-            <div class="island-icon">🔤<span class="island-check">✓</span></div><h3>2. Буквоград</h3><p>Вставь пропавшую букву. 8 заданий.</p><button class="route-start" data-start="2"><span class="lock">🔒</span> Закрыто</button>
+            <div class="island-icon">🔤<span class="island-check">✓</span></div><div><h3>2. Впиши букву</h3><p>Смотри на проверку и вставляй гласную. 8 заданий.</p></div><button class="route-start" data-start="2"><span class="lock">🔒</span> Закрыто</button>
           </article>
           <article class="route-card locked" data-level="3">
-            <div class="island-icon">🧭<span class="island-check">✓</span></div><h3>3. Две тропинки</h3><p>Назови способ проверки. 8 заданий.</p><button class="route-start" data-start="3"><span class="lock">🔒</span> Закрыто</button>
+            <div class="island-icon">🧭<span class="island-check">✓</span></div><div><h3>3. Форма или родственное</h3><p>Назови способ проверки: то же слово или однокоренное. 8 заданий.</p></div><button class="route-start" data-start="3"><span class="lock">🔒</span> Закрыто</button>
           </article>
           <article class="route-card locked" data-level="4">
-            <div class="island-icon">🏆<span class="island-check">✓</span></div><h3>4. Финал</h3><p>Смешанная экспедиция. 10 заданий.</p><button class="route-start" data-start="4"><span class="lock">🔒</span> Закрыто</button>
+            <div class="island-icon">🤖<span class="island-check">✓</span></div><div><h3>4. Поймай ошибку робота</h3><p>Три случая: проверка настоящая или нет? Станция учёного.</p></div><button class="route-start" data-start="4"><span class="lock">🔒</span> Закрыто</button>
+          </article>
+          <article class="route-card locked" data-level="5">
+            <div class="island-icon">🖼️<span class="island-check">✓</span></div><div><h3>5. Слова в картинках</h3><p>Восемь заданий с иллюстрациями. Картинка помогает понять слово.</p></div><button class="route-start" data-start="5"><span class="lock">🔒</span> Закрыто</button>
+          </article>
+          <article class="route-card locked" data-level="6">
+            <div class="island-icon">🏆<span class="island-check">✓</span></div><div><h3>6. Финал</h3><p>Всё вместе: проверка → ударение → буква. Диплом в конце. 8 заданий.</p></div><button class="route-start" data-start="6"><span class="lock">🔒</span> Закрыто</button>
           </article>
         </div>
 
         <div class="game-shell" id="gameShell" aria-live="polite">
-          <div class="game-top"><button class="close-game" id="closeGame" aria-label="Закрыть игру">×</button><div class="game-title" id="gameTitle">Остров подсказок</div><div class="game-count" id="gameCount">1 / 8</div></div>
+          <div class="game-top"><button class="close-game" id="closeGame" aria-label="Закрыть игру">×</button><div class="game-title" id="gameTitle">Найди проверочное слово</div><div class="game-count" id="gameCount">1 / 8</div></div>
           <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
           <div class="game-body" id="gameBody"></div>
         </div>
-      </div>
-    </section>
 
-    <section class="lab-sec" id="lab">
-      <div class="container">
-        <div class="section-head">
-          <div><span class="kicker">Концепция 2</span><h2>Лаборатория доказательств</h2>
-          <p class="section-sub">Здесь не выбирают готовую подсказку. Ребёнок сам собирает цепочку проверки и учится находить ошибки в чужом рассуждении.</p></div>
-          <div class="mini-stamp" style="transform:rotate(-2deg)">Роль: учёный 🔬</div>
-        </div>
-
-        <div class="bench">
-          <h3>Стол экспериментов</h3>
-          <p class="hint">Выбери слово с пропуском и нажми кнопку ниже — превращение произойдёт на глазах. Это разминка: здесь не нужно отвечать верно.</p>
-          <div class="lab-chips" id="labChips"></div>
-          <div class="levers">
-            <button class="lever form" id="leverForm"><img class="lever-pic" src="assets/water.png" alt="">🔁 Изменить форму<small>то же слово: число, падеж</small></button>
-            <button class="lever root" id="leverRoot"><img class="lever-pic" src="assets/forest.png" alt="">🌳 Найти однокоренное<small>родственник с общим корнем</small></button>
-          </div>
-          <div class="lab-out" id="labOut"><p class="lab-cap">Выбери слово выше и нажми кнопку проверки</p></div>
-        </div>
-
-        <div class="lab-card" id="chainCard">
-          <div class="lab-meta"><span id="chainCount">Цепочка 1</span><button class="sound-btn" id="chainSpeak" aria-label="Произнести слово">🔊</button></div>
-          <div class="lb-slots" id="chainSlots"></div>
-          <p class="game-prompt" style="text-align:center;margin:6px 0 2px">Собери доказательство: <b>1</b> выбирай проверяющее слово, <b>2</b> смотри ударение, <b>3</b> вписывай букву</p>
-          <div id="chainPicture"></div>
-          <div class="lab-word" id="chainWord"></div><div class="method-tip" id="chainMethod"></div>
-          <div class="game-options" id="chainOpts" style="margin-top:14px"></div>
-          <div class="game-feedback" id="chainFb" style="text-align:center">Можно произнести варианты вслух</div>
-          <button class="next-btn" id="chainNext">Следующее слово →</button>
-        </div>
-
-        <div class="lab-card" id="errCard">
+        <div class="lab-card" id="errCard" hidden>
           <div class="lab-meta"><span id="errCount">Случай 1 из 3</span><span>Станция: поймай робота</span></div>
           <div class="robot-line"><div class="emo">🤖</div><div id="robotSay"></div></div>
           <p class="game-prompt" style="text-align:center" id="errQ"></p>
@@ -624,9 +538,8 @@
           <button class="next-btn" id="errNext">Следующий случай →</button>
         </div>
 
-        <div class="lab-card" id="finalCard">
-          <div class="lab-meta"><span id="finalCount">Слово 1 из 8</span><span>Секретное дело лаборатории</span></div>
-          <p class="game-prompt" style="text-align:center;margin:8px 0 2px">Цепочка короче: <b>проверяющее слово → буква</b></p>
+        <div class="lab-card" id="finalCard" hidden>
+          <div class="lab-meta"><span id="finalCount">Слово 1 из 8</span><span>Финал</span></div>
           <div id="finalPicture"></div><div class="lab-word" id="finalWord"></div><div class="method-tip" id="finalMethod"></div>
           <div class="game-options" id="finalOpts" style="margin-top:12px"></div>
           <div class="game-feedback" id="finalFb" style="text-align:center"></div>
@@ -634,7 +547,7 @@
         </div>
         <div class="lab-card" id="certCard" hidden>
           <div class="finish"><div class="finish-medal">🎓</div><h3>Диплом юного лингвиста</h3><p id="certText"></p><div class="finish-score" id="certStars"></div>
-          <div class="finish-actions"><button class="btn btn-primary" id="certAgain">Пройти дело ещё раз</button><a class="btn btn-secondary" href="#collection">Смотреть коллекцию слов</a></div></div>
+          <div class="finish-actions"><button class="btn btn-primary" id="certAgain">Пройти финал ещё раз</button><a class="btn btn-secondary" href="#collection">Смотреть коллекцию слов</a></div></div>
         </div>
       </div>
     </section>
@@ -658,13 +571,13 @@
       <div class="container">
         <div class="section-head">
           <div><span class="kicker" style="color:var(--teal-dark)">Коллекция</span><h2>Словарь открытых слов</h2>
-          <p class="section-sub">Слова попадают сюда, когда ты верно проверяешь их в любом режиме — в экспедиции или в лаборатории.</p></div>
+          <p class="section-sub">Слова попадают сюда, когда ты верно проверяешь их в любом шаге пути — в деле, практикуме или финале.</p></div>
           <div class="coll-count">📖 <span id="collCount">0</span> слов</div>
         </div>
         <div class="coll-grid" id="collGrid"></div>
-        <div class="coll-empty" id="collEmpty">Пока пусто. Пройди любой остров или собери первое доказательство в лаборатории — и слово появится здесь.</div>
+        <div class="coll-empty" id="collEmpty">Пока пусто. Пройди первый шаг пути — и слово появится здесь.</div>
         <div class="ach-row" id="achRow"></div>
-        <div class="parents-card"><b>Совет родителям.</b> Если ребёнок путается в буквах — начните с экспедиции (отработка и серии побед), затем лаборатория объяснит «почему». Если вопрос «почему так?» уже звучит дома — начните с лаборатории. Прогресс, коллекция и достижения хранятся только на этом устройстве; сброс — в подвале сайта.</div>
+        <div class="parents-card"><b>Совет родителям.</b> Весь путь линейный: сначала «Дело о пропавших буквах», потом шесть шагов практикума по порядку. Ребёнку не нужно выбирать между разделами — просто нажимайте «Дальше». Если он путается в буквах, шаги 1–3 дадут отработку, шаг 4 объяснит «почему», а шаг 6 проверит всё сразу. Прогресс, коллекция и достижения хранятся только на этом устройстве; сброс — в подвале сайта.</div>
       </div>
     </section>
 
@@ -688,7 +601,7 @@
           <div class="sign-text">Проект Виктора и Николая Игнатьевых.<br><b>НААШ 186</b></div>
         </div>
       </div>
-      <div class="footer-note">Тренажёр и лаборатория закрепляют правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
+      <div class="footer-note">Тренажёр закрепляет правило проверки безударной гласной в корне. Прогресс, сложные слова и достижения сохраняются в этом браузере на этом устройстве. При очистке данных браузера они исчезнут.<br><span id="releaseStatus" role="status">Проверяем опубликованную версию…</span><br><button class="reset-btn" id="resetProgress">Сбросить прогресс</button></div>
     </div>
   </footer>
 
@@ -865,36 +778,55 @@
       methodTasks.push({pair:t.full+' → '+t.check,answer:'form',why:'«'+t.check+'» — другая форма слова «'+t.full+'».'});
     });
 
-    const levelNames = {1:'Остров подсказок',2:'Буквоград',3:'Две тропинки',4:'Финальная экспедиция'};
+    // Единый путь: проверка → буква → способ → ловушка → картинки → финал.
+    const STEP_COUNT=6;
+    const pathOrder=[1,2,3,4,5,6];
+    const levelNames = {1:'Найди проверочное слово',2:'Впиши букву',3:'Форма или родственное',4:'Поймай ошибку робота',5:'Слова в картинках',6:'Финал'};
+    // Старый прогресс хранил номера островов; переводим его в шаги пути.
+    function migrateCompleted(list){
+      const map={1:[1],2:[1,2],3:[1,2,3],4:[1,2,3,6]};
+      const out=new Set();
+      (Array.isArray(list)?list:[]).forEach(level=>{
+        if(level===5) out.add(5);
+        else (map[level]||[]).forEach(x=>out.add(x));
+      });
+      return pathOrder.filter(x=>out.has(x));
+    }
     let progress;
     try{ progress = JSON.parse(localStorage.getItem('vowelProgress')) || {}; }catch(e){progress={}}
-    progress.completed=progress.completed||[];progress.stars=progress.stars||0;progress.labStars=progress.labStars||0;progress.collected=progress.collected||{};progress.ach=progress.ach||[];progress.review=Array.isArray(progress.review)?progress.review:[];
+    progress.completed=migrateCompleted(progress.completed);progress.stars=progress.stars||0;progress.labStars=progress.labStars||0;progress.collected=progress.collected||{};progress.ach=progress.ach||[];progress.review=Array.isArray(progress.review)?progress.review:[];
     let game={level:1,tasks:[],index:0,correct:0,answered:false};
 
     function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
     function pick(arr,n){return shuffle(arr).slice(0,n)}
     function save(){localStorage.setItem('vowelProgress',JSON.stringify(progress))}
     function updateProgress(){
-      for(let level=1;level<=4;level++){
+      const completed=pathOrder.filter(level=>progress.completed.includes(level));
+      pathOrder.forEach((level,i)=>{
         const card=$(`.route-card[data-level="${level}"]`);
-        const unlocked=level===1 || progress.completed.includes(level-1);
+        const unlocked=i===0 || completed.includes(pathOrder[i-1]);
         card.classList.toggle('locked',!unlocked);
         card.classList.toggle('done',progress.completed.includes(level));
         const btn=$('.route-start',card);
         if(!unlocked) btn.innerHTML='<span class="lock">🔒</span> Закрыто';
         else if(progress.completed.includes(level)) btn.textContent='Сыграть ещё';
         else btn.textContent='Начать';
-      }
+      });
+      const next=pathOrder.find(level=>!progress.completed.includes(level));
       $('#starCount').textContent=progress.stars||0;
-      $('#miniProgressText').textContent=`${progress.completed.length} из 4 · ★${(progress.stars||0)+(progress.labStars||0)}`;
-      $$('#progressDots i').forEach((d,i)=>d.classList.toggle('done',progress.completed.includes(i+1)));
+      $('#miniProgressText').textContent=`${completed.length} из ${STEP_COUNT}`;
+      $$('#progressDots i').forEach((d,i)=>d.classList.toggle('done',completed.includes(pathOrder[i])));
+      const nextCard=next?$(`.route-card[data-level="${next}"]`):null;
+      $$('.route-card').forEach(c=>c.classList.remove('next'));
+      if(nextCard) nextCard.classList.add('next');
     }
     updateProgress();
 
     $$('.route-start').forEach(btn=>btn.addEventListener('click',()=>{
       const level=+btn.dataset.start;
-      if(level>1 && !progress.completed.includes(level-1)) return;
-      startGame(level);
+      const i=pathOrder.indexOf(level);
+      if(i>0 && !progress.completed.includes(pathOrder[i-1])) return;
+      goStep(level);
     }));
     $('#closeGame').addEventListener('click',()=>$('#gameShell').classList.remove('active'));
 
@@ -1030,21 +962,19 @@
       'садо́вник':'с_до́вник','дождли́вый':'д_ждли́вый','следы́':'сл_ды́','цветно́й':'цв_тно́й','столы́':'ст_лы́'
     };
     EXTRA_PRACTICE.forEach(t=>{if(WORD_PICTURES[t.word]) PICTURE_PAIRS[t.full]=t.word;});
-    $('#startPictures').addEventListener('click',()=>startGame(1,true));
+    function goStep(level){
+      if(level===4) startRobot();
+      else if(level===6) startFinal();
+      else startGame(level);
+    }
     function startGame(level, illustrated=false){
-      game={level,illustrated,index:0,correct:0,answered:false,tasks:[]};
+      game={level,illustrated,index:0,correct:0,answered:false,hadError:false,tasks:[]};
       if(level===1) game.tasks=pick(clueTasks,8).map(x=>({...x,options:shuffle(x.options)}));
       if(level===2) game.tasks=pick(letterTasks,8);
       if(level===3) game.tasks=pick(methodTasks,8);
-      if(level===4){
-        const mixed=[
-          ...pick(clueTasks,4).map(x=>({kind:'clue',...x,options:shuffle(x.options)})),
-          ...pick(letterTasks,3).map(x=>({kind:'letter',...x})),
-          ...pick(methodTasks,3).map(x=>({kind:'method',...x}))
-        ]; game.tasks=shuffle(mixed);
-      }
-      if(illustrated) game.tasks=pick(clueTasks.filter(t=>WORD_PICTURES[t.word]),8).map(t=>({...t,options:shuffle(t.options)}));
-      $('#gameTitle').textContent=illustrated?'Слова в картинках':levelNames[level];
+      if(level===5||illustrated) game.tasks=pick(clueTasks.filter(t=>WORD_PICTURES[t.word]),8).map(t=>({...t,options:shuffle(t.options)}));
+      $('#gameTitle').textContent=levelNames[game.level];
+      $('#errCard').hidden=true;$('#finalCard').hidden=true;$('#certCard').hidden=true;
       $('#gameShell').classList.add('active');
       $('#gameShell').scrollIntoView({behavior:'smooth',block:'center'});
       renderTask();
@@ -1055,7 +985,7 @@
       const total=game.tasks.length, task=game.tasks[game.index];
       $('#gameCount').textContent=`${game.index+1} / ${total}`;
       $('#meterFill').style.width=`${(game.index/total)*100}%`;
-      const kind=game.level===1?'clue':game.level===2?'letter':game.level===3?'method':task.kind;
+      const kind=game.level===1||game.level===5?'clue':game.level===2?'letter':game.level===3?'method':task.kind;
       let html='';
       if(kind==='clue'){
         html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div>${task.how?`<div class="method-tip">${methodTip(task)}</div>`:''}<div class="game-options">${task.options.map(o=>optBtn(o,'data-value')).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
@@ -1096,25 +1026,33 @@
       if(game.index<game.tasks.length) renderTask(); else finishGame();
     }
 
+    function completeStep(level){
+      if(progress.completed.includes(level)) return false;
+      progress.completed.push(level);
+      progress.completed.sort();
+      save();
+      return true;
+    }
     function finishGame(){
       const total=game.tasks.length;
-      if(game.illustrated){
-        $('#meterFill').style.width='100%';$('#gameCount').textContent='Готово!';
-        $('#gameBody').innerHTML=`<div class="finish"><div class="finish-medal">🔎</div><h3>Картинки изучены!</h3><p>Картинка помогла представить слово, а проверить букву помогло ударение.</p><div class="finish-score">С первой попытки: ${game.correct} из ${total}</div><button class="btn btn-primary" id="replayPictures">Попробовать ещё раз</button></div>`;
-        $('#replayPictures').addEventListener('click',()=>startGame(1,true));
-        return;
-      }
+      const first=completeStep(game.level);
       const earned=game.correct===total?3:game.correct>=Math.ceil(total*.75)?2:1;
-      if(!progress.completed.includes(game.level)){
-        progress.completed.push(game.level);progress.completed.sort();progress.stars=(progress.stars||0)+earned;save();
-      }
-      if(game.level===4)grant('route');
-      updateProgress();
+      if(first) progress.stars=(progress.stars||0)+earned;
+      if(game.level===1) grant('chain1');
+      save();updateProgress();
+      const i=pathOrder.indexOf(game.level);
+      const next=pathOrder[i+1];
+      const nextLabel=next===4?'Теперь поймай ошибку робота →':next===5?'К словам в картинках →':next===6?'В финал →':'Дальше →';
+      const endTitle=game.level===5?'Картинки изучены!':'Шаг пройден!';
+      const endText=game.level===5?'Картинка помогает представить слово, а букву всё равно проверяем ударением.':'Следующий шаг пути уже открыт. Идём дальше?';
       $('#meterFill').style.width='100%';$('#gameCount').textContent='Готово!';
-      $('#gameBody').innerHTML=`<div class="finish"><div class="finish-medal">${game.level===4?'🏆':'⭐'}</div><h3>${game.level===4?'Экспедиция завершена!':'Остров пройден!'}</h3><p>${game.level===4?'Ты прошёл все задания. Можно потренироваться ещё!' :'Новый этап открыт. Идём дальше?'}</p><div class="finish-score">С первой попытки: ${game.correct} из ${total} · Награда: ${'★'.repeat(earned)}</div><div class="finish-actions"><button class="btn btn-primary" id="continueGame">${game.level<4?'На следующий остров →':'Сыграть финал ещё раз'}</button><button class="btn btn-secondary" id="replayGame">Повторить</button></div></div>`;
+      $('#gameBody').innerHTML=`<div class="finish"><div class="finish-medal">${game.level===5?'🖼️':'⭐'}</div><h3>${endTitle}</h3><p>${endText}</p><div class="finish-score">С первой попытки: ${game.correct} из ${total} · Награда: ${'★'.repeat(earned)}</div><div class="finish-actions"><button class="btn btn-primary" id="continueGame">${nextLabel}</button><button class="btn btn-secondary" id="replayGame">Повторить</button></div></div>`;
       confetti();
       $('#replayGame').addEventListener('click',()=>startGame(game.level));
-      $('#continueGame').addEventListener('click',()=>startGame(game.level<4?game.level+1:4));
+      $('#continueGame').addEventListener('click',()=>{
+        $('#gameShell').classList.remove('active');
+        if(next) goStep(next);
+      });
     }
 
     function confetti(){
@@ -1157,13 +1095,7 @@
     }));
 
 
-    /* ===== lab: данные (тот же проверенный словарь) ===== */
-    const LAB_CHIPS=[
- {t:'form',w:'в_да́',check:'во́ды'},{t:'form',w:'г_ра́',check:'го́ры'},{t:'form',w:'з_ма́',check:'зи́мы'},
- {t:'form',w:'_кно́',check:'о́кна'},{t:'form',w:'с_сна́',check:'со́сны'},
- {t:'root',w:'л_сно́й',check:'ле́с'},{t:'root',w:'м_рско́й',check:'мо́ре'},{t:'root',w:'с_до́вник',check:'са́д'},
- {t:'root',w:'д_ма́шний',check:'до́м'},{t:'root',w:'л_сто́к',check:'ли́ст'},{t:'root',w:'цв_тно́й',check:'цве́т'}
-];
+    /* ===== общий словарь для станции ошибок и финала ===== */
 const CHAIN=[
  {w:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й'],why:'Во́ды — форма слова «вода»: под ударением слышим О.',how:'form',full:'вода́'},
  {w:'г_ра́',letter:'о',check:'го́ры',opts:['гори́стый','го́ры','горня́к'],why:'Го́ры — форма слова «гора»: слышим О.',how:'form',full:'гора́'},
@@ -1214,13 +1146,13 @@ const FINAL=[
       if(Object.keys(progress.collected).length>=10)grant('coll');
     }
     function collectFromTask(kind,task){
-      collectWord(task.word.replace('_',task.letter), kind==='clue'?task.answer:task.check, 'экспедиция');
+      collectWord(task.word.replace('_',task.letter), kind==='clue'?task.answer:task.check, 'практикум');
     }
     const ACHS={
-      chain1:{emo:'🔗',name:'Первое доказательство'},
+      chain1:{emo:'🔗',name:'Первый шаг пути'},
       hunter:{emo:'🕵️',name:'Охотник за ошибками'},
       exam:{emo:'🎓',name:'Секретное дело: 8 из 8'},
-      route:{emo:'🏆',name:'Вся экспедиция'},
+      route:{emo:'🏆',name:'Весь путь пройден'},
       coll:{emo:'📖',name:'Коллекционер: 10 слов'}
     };
     function grant(id){
@@ -1240,90 +1172,8 @@ const FINAL=[
         return `<div class="coll-card">${picTag(k,'opt-pic')}<div class="w">${k}</div><div class="c">проверка: ${c.check}</div><span class="m">${c.mode}</span></div>`;}).join('');
     }
 
-    /* ===== лаборатория: логика ===== */
-    let labWord=null;
-    const labChipBox=$('#labChips');
-    LAB_CHIPS.forEach((c,i)=>labChipBox.insertAdjacentHTML('beforeend',`<button class="lab-chip" data-i="${i}" type="button">${picTag(c.w,'chip-pic')}${c.w}</button>`));
-    labChipBox.addEventListener('click',e=>{
-      const c=e.target.closest('.lab-chip');if(!c)return;
-      $$('.lab-chip',labChipBox).forEach(x=>x.classList.remove('on'));c.classList.add('on');
-      labWord=LAB_CHIPS[+c.dataset.i];
-      $('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово: <b>'+labWord.w+'</b>. Теперь нажми кнопку проверки: «Изменить форму» или «Найти однокоренное»</p><div class="method-tip">'+(labWord.t==='form'
-        ?'💡 «'+labWord.w+'» проверяется <b>другой формой</b> того же слова.'
-        :'💡 «'+labWord.w+'» проверяется <b>однокоренным</b> словом.')+'</div>';
-    });
-    function labRun(kind){
-      if(!labWord){$('#labOut').innerHTML='<p class="lab-cap">Сначала выбери слово ↑</p>';return;}
-      if(kind!==labWord.t){$('#labOut').innerHTML=(picTag(labWord.w,'lead-pic')||'')+'<p class="lab-cap">Слово «'+labWord.w+'» проверяется '+(labWord.t==='form'?'изменением формы':'однокоренным словом')+'. Нажми другую кнопку проверки</p><div class="method-tip">'+(labWord.t==='form'
-        ?'💡 Нужна кнопка <b>«Изменить форму»</b>: то же слово в другом числе или падеже.'
-        :'💡 Нужна кнопка <b>«Найти однокоренное»</b>: родственник с общим корнем.')+'</div>';return;}
-      const check=labWord.check,v=stressedVowel(check);
-      const cap=labWord.t==='form'
-        ?'«'+labWord.w+'» → «'+check+'»: то же слово в другой форме. Ударение на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.'
-        :'«'+labWord.w+'» и «'+check+'» — однокоренные слова. Ударение родственника на <b>'+v.toUpperCase()+'</b> — эту букву пишем в пропуске.';
-      const tip=labWord.t==='form'
-        ?'💡 Это <b>другая форма</b> того же слова: меняется число или падеж, гласная — та же.'
-        :'💡 Это <b>однокоренное</b> слово: общий смысл и общий корень.';
-      $('#labOut').innerHTML='<div class="lab-pair"><div class="pair-col">'+picTag(labWord.w,'opt-pic')+'<span>'+labWord.w+'</span></div><span class="arr">→</span><div class="pair-col">'+picTag(check,'opt-pic')+'<span class="hot">'+check+'</span></div></div><p class="lab-cap">'+cap+'</p><div class="method-tip">'+tip+'</div>';
-    }
-    $('#leverForm').addEventListener('click',()=>labRun('form'));
-    $('#leverRoot').addEventListener('click',()=>labRun('root'));
-
+    /* ===== станция «поймай ошибку робота» ===== */
     function wordHtml(w,fill){return w.split('').map(ch=>ch==='_'?'<span class="gap">'+(fill||'')+'</span>':ch).join('')}
-
-    let ci=0,cStage=0;
-    const chain=shuffle([...CHAIN]);
-    function chainSlots(done){
-      const t=chain[ci];
-      const rows=[['1 проверка',done?done.check:'?'],['2 ударение',done?stressedVowel(done.check).toUpperCase():'?'],['3 буква',done?done.letter:'?']];
-      $('#chainSlots').innerHTML=rows.map((r,i)=>{
-        const cls=done?'done':(i<cStage?'done':(i===cStage?'now':''));
-        return `<div class="lb-slot ${cls}">${r[0]}<b>${r[1]}</b></div>`;}).join('');
-    }
-    function chainRender(){
-      cStage=0;const t=chain[ci];
-      $('#chainCount').textContent='Цепочка '+(ci+1)+' из '+chain.length;
-      $('#chainPicture').innerHTML=pictureHtml(t.w);
-      $('#chainWord').innerHTML=wordHtml(t.w);
-      $('#chainMethod').innerHTML=t.how?methodTip(t):'';
-      chainSlots(null);
-      $('#chainOpts').innerHTML=shuffle(t.opts).map(o=>optBtn(o,'data-v')).join('');
-      $('#chainFb').className='game-feedback';$('#chainFb').textContent='Можно произнести варианты вслух';
-      $('#chainNext').classList.remove('show');
-    }
-    $('#chainOpts').addEventListener('click',e=>{
-      const b=e.target.closest('.game-option,.letter-btn');if(!b)return;const t=chain[ci];
-      if(cStage===0){
-        if(b.dataset.v===t.check){
-          b.classList.add('correct');cStage=1;chainSlots(t);
-          $('#chainFb').className='game-feedback good';
-          $('#chainFb').textContent='Звено 1 собрано: '+t.check+'. Ударение на '+stressedVowel(t.check).toUpperCase()+'. Теперь впиши букву.';
-          $('#chainOpts').innerHTML=shuffle([t.letter,...shuffle(['а','о','е','и','я','ы'].filter(x=>x!==t.letter)).slice(0,2)]).map(o=>`<button class="letter-btn" data-l="${o}">${o.toUpperCase()}</button>`).join('');
-        }else{
-          b.classList.add('wrong');b.disabled=true;
-          $('#chainFb').className='game-feedback bad';$('#chainFb').textContent='Это слово не помогает проверить гласную. Попробуй другое.';
-        }
-      }else if(cStage===1){
-        if(b.dataset.l===t.letter){
-          b.classList.add('correct');cStage=2;$('#chainWord').innerHTML=wordHtml(t.w,t.letter);chainSlots(t);
-          collectWord(t.w.replace('_',t.letter),t.check,'лаборатория');
-          if(ci===0)grant('chain1');
-          $('#chainFb').className='game-feedback good';$('#chainFb').textContent='Доказательство собрано! '+t.why;
-          $('#chainNext').classList.add('show');
-        }else{
-          b.classList.add('wrong');b.disabled=true;
-          $('#chainFb').className='game-feedback bad';$('#chainFb').textContent='Послушай ударение в слове-проверке ещё раз.';
-        }
-      }
-    });
-    $('#chainNext').addEventListener('click',()=>{
-      ci++;
-      if(ci<chain.length){chainRender();return;}
-      $('#chainOpts').innerHTML='';$('#chainNext').classList.remove('show');
-      $('#chainPicture').innerHTML='';
-      $('#chainCount').textContent='Все '+chain.length+' доказательств собраны!';
-      $('#chainFb').className='game-feedback good';$('#chainFb').textContent='Цепочки получаются автоматически? Отлично! Переходи к станции ошибок.';
-    });
 
     let ei=0;
     function errRender(){
@@ -1342,17 +1192,35 @@ const FINAL=[
         $('#errFb').textContent='Подумай: работает ли проверка, если ударение не на той гласной или слово чужое?';
       }
     });
+    function startRobot(){
+      ei=0;
+      $('#gameShell').classList.remove('active');$('#finalCard').hidden=true;$('#certCard').hidden=true;
+      $('#errCard').hidden=false;errRender();
+      $('#errCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }
     $('#errNext').addEventListener('click',()=>{
       if(ei===ERRS.length-1)grant('hunter');
       ei++;
       if(ei<ERRS.length){errRender();return;}
+      const first=completeStep(4);
+      if(first){progress.stars=(progress.stars||0)+2;}
+      progress.labStars=Math.max(progress.labStars||0,2);save();updateProgress();
       $('#errOpts').innerHTML='';$('#errQ').textContent='';$('#errNext').classList.remove('show');
       $('#errCount').textContent='Все случаи разобраны';
       $('#robotSay').innerHTML='Робот понял ошибки и обещает проверять аккуратно! 🤖✅';
+      $('#errFb').className='game-feedback good';
+      $('#errFb').innerHTML='Шаг 4 пройден. Дальше — <b>слова в картинках</b>. <button class="next-btn show" id="errContinue" style="display:inline-block;margin-left:8px">Дальше →</button>';
+      $('#errContinue').addEventListener('click',()=>{$('#errCard').hidden=true;goStep(5);});
     });
 
     let fi=0,fStage=0,fCorrect=0,fHadError=false;
-    const fin=shuffle([...FINAL]);
+    let fin=shuffle([...FINAL]);
+    function startFinal(){
+      fi=0;fStage=0;fCorrect=0;fin=shuffle([...FINAL]);
+      $('#gameShell').classList.remove('active');$('#errCard').hidden=true;$('#certCard').hidden=true;
+      $('#finalCard').hidden=false;finRender();
+      $('#finalCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }
     function finRender(){
       fStage=0;fHadError=false;const t=fin[fi];
       $('#finalCount').textContent='Слово '+(fi+1)+' из '+fin.length;
@@ -1376,7 +1244,7 @@ const FINAL=[
       }else if(fStage===1){
         if(b.dataset.l===t.letter){
           b.classList.add('correct');fStage=2;if(!fHadError)fCorrect++;$('#finalWord').innerHTML=wordHtml(t.w,t.letter);
-          collectWord(t.w.replace('_',t.letter),t.check,'лаборатория');
+          collectWord(t.w.replace('_',t.letter),t.check,'финал');
           $('#finalFb').className='game-feedback good';$('#finalFb').textContent=t.why;$('#finalNext').classList.add('show');
         }else{
           fHadError=true;recordReview(t.w);b.classList.add('wrong');b.disabled=true;$('#finalFb').className='game-feedback bad';$('#finalFb').textContent='Сравни ударение ещё раз.';
@@ -1388,16 +1256,19 @@ const FINAL=[
       if(fi<fin.length){finRender();return;}
       $('#finalCard').hidden=true;
       const earned=fCorrect>=8?3:fCorrect>=6?2:1;
-      progress.labStars=Math.max(progress.labStars||0,earned);save();
+      const first=completeStep(6);
+      if(first) progress.stars=(progress.stars||0)+earned;
+      progress.labStars=Math.max(progress.labStars||0,earned);
       if(fCorrect===8)grant('exam');
-      updateProgress();
+      if(progress.completed.length===STEP_COUNT)grant('route');
+      save();updateProgress();
       $('#certCard').hidden=false;
       $('#certStars').textContent='Без ошибок: '+fCorrect+' из '+fin.length+' · '+'★'.repeat(earned)+'☆'.repeat(3-earned);
-      $('#certText').textContent=earned===3?'Все цепочки в этом деле собраны без ошибок!':earned===2?'Очень хорошо! Пересмотри звенья в лаборатории — и будет три звезды.':'Хорошее начало: пройди стол экспериментов и цепочки ещё раз.';
+      $('#certText').textContent=earned===3?'Все цепочки в финале собраны без ошибок!':earned===2?'Очень хорошо! Пройди финал ещё раз — и будет три звезды.':'Хорошее начало: повтори шаги пути и попробуй финал ещё раз.';
       $('#certCard').scrollIntoView({behavior:'smooth',block:'center'});
+      confetti();
     });
-    $('#certAgain').addEventListener('click',()=>{fi=0;fCorrect=0;$('#certCard').hidden=true;$('#finalCard').hidden=false;finRender();});
-    $('#chainSpeak').addEventListener('click',()=>{const t=chain[ci];if(t)speak('Проверочное слово: '+t.check);});
+    $('#certAgain').addEventListener('click',()=>startFinal());
     /* Короткое дело: очередь сложных слов хранит только идентификаторы заданий. */
     const CASE_TASKS=[
       {id:'voda',word:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й'],how:'form',full:'вода́'},
@@ -1423,6 +1294,7 @@ const FINAL=[
     }
     function caseReset(){ $('#caseIntro').hidden=false;$('#casePlay').hidden=true;caseUpdateReview(); }
     function caseBegin(review){
+      const doneBtn=$('#caseToMission');if(doneBtn)doneBtn.remove();
       caseReview=review;caseItems=review?CASE_TASKS.filter(t=>progress.review.includes(t.id)):CASE_TASKS.slice();
       if(!caseItems.length){caseReset();return;}
       caseIndex=0;caseFirst=0;$('#caseIntro').hidden=true;$('#casePlay').hidden=false;caseRender();
@@ -1471,17 +1343,28 @@ const FINAL=[
     $('#caseNext').addEventListener('click',()=>{
       caseIndex++;if(caseIndex<caseItems.length){caseRender();return;}
       $('#casePlay').hidden=true;$('#caseIntro').hidden=false;caseUpdateReview();
-      $('#reviewCount').textContent='Дело завершено! Без ошибок и подсказок: '+caseFirst+' из '+caseItems.length+'. '+(progress.review.length?'Для повторения осталось слов: '+progress.review.length+'.':'Все улики раскрыты!');
+      $('#reviewCount').textContent='Дело завершено! Без ошибок и подсказок: '+caseFirst+' из '+caseItems.length+'. '+(progress.review.length?'Для повторения осталось слов: '+progress.review.length+'.':'Все улики раскрыты!')+' Теперь — шесть шагов практикума.';
       $('#caseStart').textContent='Сыграть дело ещё раз';
+      const nextBtn=$('#caseContinue');
+      if(nextBtn) nextBtn.hidden=true;
+      const doneBtn=document.createElement('button');
+      doneBtn.className='btn btn-primary';doneBtn.id='caseToMission';doneBtn.type='button';
+      doneBtn.textContent='Дальше: шаг 1 практикума →';
+      doneBtn.addEventListener('click',()=>{
+        const i=pathOrder.findIndex(level=>!progress.completed.includes(level));
+        goStep(pathOrder[i===-1?0:i]);
+        $('#mission').scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      if(!$('#caseToMission')) $('#caseStart').after(doneBtn);
     });
     $('#caseStart').addEventListener('click',()=>caseBegin(false));
     $('#reviewStart').addEventListener('click',()=>caseBegin(true));
     caseUpdateReview();
 
-    chainRender();errRender();finRender();renderCollection();renderAch();
+    errRender();finRender();renderCollection();renderAch();
 
     $('#resetProgress').addEventListener('click',()=>{
-      if(confirm('Сбросить прогресс, звёзды, коллекцию и достижения?')){progress={completed:[],stars:0,labStars:0,collected:{},ach:[],review:[]};save();updateProgress();renderCollection();renderAch();caseReset();$('#gameShell').classList.remove('active')}
+      if(confirm('Сбросить прогресс, звёзды, коллекцию и достижения?')){progress={completed:[],stars:0,labStars:0,collected:{},ach:[],review:[]};save();updateProgress();renderCollection();renderAch();caseReset();$('#gameShell').classList.remove('active');$('#errCard').hidden=true;$('#finalCard').hidden=true;$('#certCard').hidden=true}
     });
   </script>
 
