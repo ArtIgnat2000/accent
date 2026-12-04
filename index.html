@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="release-version" content="1.8.0" />
+  <meta name="release-version" content="1.9.0" />
   <meta name="theme-color" content="#f7c94b" />
   <title>Гласный следопыт — тренажёр и лаборатория для 2 класса</title>
   <style>
@@ -89,6 +89,14 @@
     .reveal-btn{width:100%;margin-top:14px;border:2px solid var(--teal-dark);border-radius:15px;background:var(--teal);color:white;padding:11px 16px;font-weight:900;cursor:pointer}
     .reveal-btn:hover{background:var(--teal-dark)}
     .pencil-line{font-size:12px;color:var(--muted);margin-top:10px}
+    .hero-pics{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin-bottom:12px}
+    .hero-fig{margin:0;text-align:center}
+    .hero-fig img{display:block;max-width:104px;max-height:88px;object-fit:contain;margin:0 auto}
+    .hero-fig figcaption{font-family:Georgia,serif;font-weight:900;font-size:17px;margin-top:2px}
+    .hero-arrow{color:var(--coral);font-weight:900;font-size:26px;padding-bottom:18px}
+    .method-tip{background:var(--cream);border:2px dashed var(--yellow-dark);border-radius:13px;padding:9px 12px;font-size:13.5px;font-weight:800;color:var(--ink);text-align:center;margin:6px auto 12px;max-width:520px;line-height:1.4}
+    .method-tip b{color:var(--teal-dark)}
+    .method-tip.root b{color:#9a5b12}
 
     section{padding:82px 0}
     .section-head{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:34px}
@@ -338,7 +346,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к уроку</a>
-  <div class="topbar">Два маршрута: экспедиция-тренажёр и лаборатория доказательств • без оценок и спешки • 2 класс</div>
+  <div class="topbar">Проект Виктора и Николая Игнатьевых • НААШ 186</div>
   <header>
     <div class="container nav">
       <a class="brand" href="#top" aria-label="Гласный следопыт — наверх">
@@ -351,7 +359,7 @@
         <a href="#rule">Правило</a><a href="#mission">Экспедиция</a><a href="#lab">Лаборатория</a><a href="#collection">Коллекция</a><a href="#examples">Примеры</a>
       </nav>
       <div class="header-meta">
-        <span class="release-chip" title="Версия сайта">Релиз <strong id="releaseVersion">1.8.0</strong></span>
+        <span class="release-chip" title="Версия сайта">Релиз <strong id="releaseVersion">1.9.0</strong></span>
         <button class="reset-btn header-check" id="checkRelease" type="button">Актуальность</button>
         <div class="progress-mini" title="Пройденные этапы">
           <span id="miniProgressText">0 из 4</span><span class="progress-dots" id="progressDots"><i></i><i></i><i></i><i></i></span>
@@ -388,6 +396,11 @@
             </svg>
           </div>
           <div class="case">
+            <div class="hero-pics">
+              <figure class="hero-fig"><img src="assets/water.png" alt="Капля воды"><figcaption>в_да́</figcaption></figure>
+              <span class="hero-arrow" aria-hidden="true">→</span>
+              <figure class="hero-fig"><img src="assets/water.png" alt="Капля воды"><figcaption class="stress">во́ды</figcaption></figure>
+            </div>
             <div class="mystery-word">в<span class="blank-letter" id="heroBlank"></span>да́</div>
             <div class="clue"><span>Подсказка: <span class="stress">во́ды</span></span><span aria-hidden="true">→</span><span class="clue-answer" id="heroAnswer">?</span></div>
             <button class="reveal-btn" id="heroReveal">Проверить букву</button>
@@ -400,8 +413,9 @@
       <div class="container">
         <div class="section-head"><div><span class="kicker">Первое дело · примерно 5–7 минут</span><h2>Дело о пропавших буквах</h2><p class="section-sub">Робот нашёл пять слов со стёртыми буквами. Помоги ему: выбери проверку, посвети фонариком на ударную гласную и восстанови слово. Без спешки!</p></div></div>
         <div class="quiz-card" id="caseCard">
-          <div id="caseIntro"><p>🔎 Каждое слово — маленькая улика. Ошибаться можно, а сложные слова вернутся для повторения.</p><button class="btn btn-primary" id="caseStart">Начать дело</button> <button class="btn btn-secondary" id="reviewStart" hidden>Повторить сложные слова</button><p id="reviewCount"></p></div>
-          <div id="casePlay" hidden><p id="caseCount"></p><div id="casePicture"></div><div class="game-word" id="caseWord"></div><p id="casePrompt"></p><div class="game-options" id="caseOptions"></div><p class="game-feedback" id="caseFeedback" aria-live="polite"></p><button class="btn btn-secondary" id="caseHint">Подсказка</button> <button class="btn btn-primary" id="caseNext" hidden>Дальше →</button></div>
+          <div id="caseIntro"><p>🔎 Каждое слово — маленькая улика. Ошибаться можно, а сложные слова вернутся для повторения.</p>
+            <p class="method-tip" style="max-width:none">Что искать? Иногда <b>другая форма</b> того же слова (вода́ → во́ды), иногда — <b>однокоренное</b> слово (лесно́й → ле́с). Подсказка под словом подскажет способ.</p><button class="btn btn-primary" id="caseStart">Начать дело</button> <button class="btn btn-secondary" id="reviewStart" hidden>Повторить сложные слова</button><p id="reviewCount"></p></div>
+          <div id="casePlay" hidden><p id="caseCount"></p><div id="casePicture"></div><div class="game-word" id="caseWord"></div><div class="method-tip" id="caseMethod"></div><p id="casePrompt"></p><div class="game-options" id="caseOptions"></div><p class="game-feedback" id="caseFeedback" aria-live="polite"></p><button class="btn btn-secondary" id="caseHint">Подсказка</button> <button class="btn btn-primary" id="caseNext" hidden>Дальше →</button></div>
         </div>
       </div>
     </section>
@@ -566,7 +580,7 @@
           <div class="lb-slots" id="chainSlots"></div>
           <p class="game-prompt" style="text-align:center;margin:6px 0 2px">Собери доказательство: <b>1</b> выбирай проверяющее слово, <b>2</b> смотри ударение, <b>3</b> вписывай букву</p>
           <div id="chainPicture"></div>
-          <div class="lab-word" id="chainWord"></div>
+          <div class="lab-word" id="chainWord"></div><div class="method-tip" id="chainMethod"></div>
           <div class="game-options" id="chainOpts" style="margin-top:14px"></div>
           <div class="game-feedback" id="chainFb" style="text-align:center">Можно произнести варианты вслух</div>
           <button class="next-btn" id="chainNext">Следующее слово →</button>
@@ -584,7 +598,7 @@
         <div class="lab-card" id="finalCard">
           <div class="lab-meta"><span id="finalCount">Слово 1 из 8</span><span>Секретное дело лаборатории</span></div>
           <p class="game-prompt" style="text-align:center;margin:8px 0 2px">Цепочка короче: <b>проверяющее слово → буква</b></p>
-          <div id="finalPicture"></div><div class="lab-word" id="finalWord"></div>
+          <div id="finalPicture"></div><div class="lab-word" id="finalWord"></div><div class="method-tip" id="finalMethod"></div>
           <div class="game-options" id="finalOpts" style="margin-top:12px"></div>
           <div class="game-feedback" id="finalFb" style="text-align:center"></div>
           <button class="next-btn" id="finalNext">Дальше →</button>
@@ -725,45 +739,45 @@
 
     // Game data
     const clueTasks = [
-      {word:'в_да́', letter:'о', answer:'во́ды', options:['во́ды','води́ца','водяно́й'], explain:'Во́ды — форма слова «вода». Под ударением слышим О.'},
-      {word:'г_ра́', letter:'о', answer:'го́ры', options:['гори́стый','го́ры','горня́к'], explain:'Го́ры — форма слова «гора». Ясно слышим О.'},
-      {word:'р_ка́', letter:'е', answer:'ре́ки', options:['речно́й','ре́ки','моря́'], explain:'Ре́ки — форма слова «река». Под ударением слышим Е.'},
-      {word:'з_ма́', letter:'и', answer:'зи́мы', options:['зимо́вка','зи́мы','земля́'], explain:'Зи́мы — форма слова «зима». Под ударением слышим И.'},
-      {word:'п_ля́', letter:'о', answer:'по́ле', options:['поля́на','полёт','по́ле'], explain:'По́ле — форма слова «поля». Под ударением слышим О.'},
-      {word:'м_ря́', letter:'о', answer:'мо́ре', options:['моря́к','мо́ре','морско́й'], explain:'Мо́ре — форма слова «моря». Под ударением слышим О.'},
-      {word:'с_сна́', letter:'о', answer:'со́сны', options:['сосно́вый','со́сны','сосе́д'], explain:'Со́сны — форма слова «сосна». Под ударением слышим О.'},
-      {word:'_кно́', letter:'о', answer:'о́кна', options:['око́шко','о́кна','дверь'], explain:'О́кна — форма слова «окно». Под ударением слышим О.'},
-      {word:'л_сно́й', letter:'е', answer:'лес', options:['леса́','лиса́','лес'], explain:'Лес — однокоренное слово. Е стоит под ударением.'},
-      {word:'м_рско́й', letter:'о', answer:'мо́ре', options:['мо́ре','моря́к','марка'], explain:'Мо́ре — однокоренное слово. Под ударением слышим О.'},
-      {word:'с_до́вник', letter:'а', answer:'сад', options:['сади́ть','сад','сады́'], explain:'Сад — однокоренное слово. Под ударением слышим А.'},
-      {word:'л_сто́к', letter:'и', answer:'лист', options:['лиса́','листва́','лист'], explain:'Лист — однокоренное слово. Под ударением слышим И.'},
-      {word:'д_ждли́вый', letter:'о', answer:'дождь', options:['дожди́','дождь','жди'], explain:'Дождь — однокоренное слово. Под ударением слышим О.'},
-      {word:'п_лево́й', letter:'о', answer:'по́ле', options:['полёт','по́ле','поля́'], explain:'По́ле — однокоренное слово. Под ударением слышим О.'},
-      {word:'цв_тно́й', letter:'е', answer:'цвет', options:['цвет','цветы́','свети́ть'], explain:'Цвет — однокоренное слово. Под ударением слышим Е.'},
-      {word:'д_ма́шний', letter:'о', answer:'дом', options:['дома́','дым','дом'], explain:'Дом — однокоренное слово. Под ударением слышим О.'}
+      {word:'в_да́', letter:'о', answer:'во́ды', options:['во́ды','води́ца','водяно́й'], explain:'Во́ды — форма слова «вода». Под ударением слышим О.',how:'form',full:'вода́'},
+      {word:'г_ра́', letter:'о', answer:'го́ры', options:['гори́стый','го́ры','горня́к'], explain:'Го́ры — форма слова «гора». Ясно слышим О.',how:'form',full:'гора́'},
+      {word:'р_ка́', letter:'е', answer:'ре́ки', options:['речно́й','ре́ки','моря́'], explain:'Ре́ки — форма слова «река». Под ударением слышим Е.',how:'form',full:'река́'},
+      {word:'з_ма́', letter:'и', answer:'зи́мы', options:['зимо́вка','зи́мы','земля́'], explain:'Зи́мы — форма слова «зима». Под ударением слышим И.',how:'form',full:'зима́'},
+      {word:'п_ля́', letter:'о', answer:'по́ле', options:['поля́на','полёт','по́ле'], explain:'По́ле — форма слова «поля». Под ударением слышим О.',how:'form',full:'поля́'},
+      {word:'м_ря́', letter:'о', answer:'мо́ре', options:['моря́к','мо́ре','морско́й'], explain:'Мо́ре — форма слова «моря». Под ударением слышим О.',how:'form',full:'моря́'},
+      {word:'с_сна́', letter:'о', answer:'со́сны', options:['сосно́вый','со́сны','сосе́д'], explain:'Со́сны — форма слова «сосна». Под ударением слышим О.',how:'form',full:'сосна́'},
+      {word:'_кно́', letter:'о', answer:'о́кна', options:['око́шко','о́кна','дверь'], explain:'О́кна — форма слова «окно». Под ударением слышим О.',how:'form',full:'окно́'},
+      {word:'л_сно́й', letter:'е', answer:'лес', options:['леса́','лиса́','лес'], explain:'Лес — однокоренное слово. Е стоит под ударением.',how:'root',full:'лесно́й'},
+      {word:'м_рско́й', letter:'о', answer:'мо́ре', options:['мо́ре','моря́к','марка'], explain:'Мо́ре — однокоренное слово. Под ударением слышим О.',how:'root',full:'морско́й'},
+      {word:'с_до́вник', letter:'а', answer:'сад', options:['сади́ть','сад','сады́'], explain:'Сад — однокоренное слово. Под ударением слышим А.',how:'root',full:'садо́вник'},
+      {word:'л_сто́к', letter:'и', answer:'лист', options:['лиса́','листва́','лист'], explain:'Лист — однокоренное слово. Под ударением слышим И.',how:'root',full:'листо́к'},
+      {word:'д_ждли́вый', letter:'о', answer:'дождь', options:['дожди́','дождь','жди'], explain:'Дождь — однокоренное слово. Под ударением слышим О.',how:'root',full:'дождли́вый'},
+      {word:'п_лево́й', letter:'о', answer:'по́ле', options:['полёт','по́ле','поля́'], explain:'По́ле — однокоренное слово. Под ударением слышим О.',how:'root',full:'полево́й'},
+      {word:'цв_тно́й', letter:'е', answer:'цвет', options:['цвет','цветы́','свети́ть'], explain:'Цвет — однокоренное слово. Под ударением слышим Е.',how:'root',full:'цветно́й'},
+      {word:'д_ма́шний', letter:'о', answer:'дом', options:['дома́','дым','дом'], explain:'Дом — однокоренное слово. Под ударением слышим О.',how:'root',full:'дома́шний'}
     ];
 
     const letterTasks = [
-      {word:'в_да́',letter:'о',check:'во́ды',method:'форма слова'},
-      {word:'г_ра́',letter:'о',check:'го́ры',method:'форма слова'},
-      {word:'р_ка́',letter:'е',check:'ре́ки',method:'форма слова'},
-      {word:'з_ма́',letter:'и',check:'зи́мы',method:'форма слова'},
-      {word:'с_ды́',letter:'а',check:'сад',method:'форма слова'},
-      {word:'д_ма́',letter:'о',check:'дом',method:'форма слова'},
-      {word:'сл_ды́',letter:'е',check:'след',method:'форма слова'},
-      {word:'гр_бы́',letter:'и',check:'гриб',method:'форма слова'},
-      {word:'м_сты́',letter:'о',check:'мост',method:'форма слова'},
-      {word:'р_ды́',letter:'я',check:'ряд',method:'форма слова'},
-      {word:'л_сно́й',letter:'е',check:'лес',method:'однокоренное слово'},
-      {word:'м_рско́й',letter:'о',check:'мо́ре',method:'однокоренное слово'},
-      {word:'с_до́вник',letter:'а',check:'сад',method:'однокоренное слово'},
-      {word:'л_сто́к',letter:'и',check:'лист',method:'однокоренное слово'},
-      {word:'х_лми́стый',letter:'о',check:'холм',method:'однокоренное слово'},
-      {word:'д_ждли́вый',letter:'о',check:'дождь',method:'однокоренное слово'},
-      {word:'п_лево́й',letter:'о',check:'по́ле',method:'однокоренное слово'},
-      {word:'цв_тно́й',letter:'е',check:'цвет',method:'однокоренное слово'},
-      {word:'д_ма́шний',letter:'о',check:'дом',method:'однокоренное слово'},
-      {word:'з_мляно́й',letter:'е',check:'зе́мли',method:'однокоренное слово'}
+      {word:'в_да́',letter:'о',check:'во́ды',method:'форма слова',how:'form',full:'вода́'},
+      {word:'г_ра́',letter:'о',check:'го́ры',method:'форма слова',how:'form',full:'гора́'},
+      {word:'р_ка́',letter:'е',check:'ре́ки',method:'форма слова',how:'form',full:'река́'},
+      {word:'з_ма́',letter:'и',check:'зи́мы',method:'форма слова',how:'form',full:'зима́'},
+      {word:'с_ды́',letter:'а',check:'сад',method:'форма слова',how:'form',full:'сады́'},
+      {word:'д_ма́',letter:'о',check:'дом',method:'форма слова',how:'form',full:'дома́'},
+      {word:'сл_ды́',letter:'е',check:'след',method:'форма слова',how:'form',full:'следы́'},
+      {word:'гр_бы́',letter:'и',check:'гриб',method:'форма слова',how:'form',full:'грибы́'},
+      {word:'м_сты́',letter:'о',check:'мост',method:'форма слова',how:'form',full:'мосты́'},
+      {word:'р_ды́',letter:'я',check:'ряд',method:'форма слова',how:'form',full:'ряды́'},
+      {word:'л_сно́й',letter:'е',check:'лес',method:'однокоренное слово',how:'root',full:'лесно́й'},
+      {word:'м_рско́й',letter:'о',check:'мо́ре',method:'однокоренное слово',how:'root',full:'морско́й'},
+      {word:'с_до́вник',letter:'а',check:'сад',method:'однокоренное слово',how:'root',full:'садо́вник'},
+      {word:'л_сто́к',letter:'и',check:'лист',method:'однокоренное слово',how:'root',full:'листо́к'},
+      {word:'х_лми́стый',letter:'о',check:'холм',method:'однокоренное слово',how:'root',full:'холмистый'},
+      {word:'д_ждли́вый',letter:'о',check:'дождь',method:'однокоренное слово',how:'root',full:'дождли́вый'},
+      {word:'п_лево́й',letter:'о',check:'по́ле',method:'однокоренное слово',how:'root',full:'полево́й'},
+      {word:'цв_тно́й',letter:'е',check:'цвет',method:'однокоренное слово',how:'root',full:'цветно́й'},
+      {word:'д_ма́шний',letter:'о',check:'дом',method:'однокоренное слово',how:'root',full:'дома́шний'},
+      {word:'з_мляно́й',letter:'е',check:'зе́мли',method:'однокоренное слово',how:'root',full:'земляной'}
     ];
 
     const methodTasks = [
@@ -802,9 +816,9 @@
     ];
     EXTRA_PRACTICE.forEach(t=>{
       const options=[t.check,t.other,t.distractor];
-      clueTasks.push({word:t.word,letter:t.letter,answer:t.check,options,
+      clueTasks.push({word:t.word,letter:t.letter,answer:t.check,options,how:'form',full:t.full,
         explain:t.check+' — форма слова «'+t.full+'». Под ударением слышим '+t.letter.toUpperCase()+'.'});
-      letterTasks.push({word:t.word,letter:t.letter,check:t.check,method:'форма слова'});
+      letterTasks.push({word:t.word,letter:t.letter,check:t.check,method:'форма слова',how:'form',full:t.full});
       methodTasks.push({pair:t.full+' → '+t.check,answer:'form',why:'«'+t.check+'» — другая форма слова «'+t.full+'».'});
     });
 
@@ -1001,10 +1015,10 @@
       const kind=game.level===1?'clue':game.level===2?'letter':game.level===3?'method':task.kind;
       let html='';
       if(kind==='clue'){
-        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="game-options">${task.options.map(o=>optBtn(o,'data-value')).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Найди проверочное слово</span><div class="game-prompt">Какое родственное слово проверяет пропущенную гласную?</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div>${task.how?`<div class="method-tip">${methodTip(task)}</div>`:''}<div class="game-options">${task.options.map(o=>optBtn(o,'data-value')).join('')}</div><div class="game-feedback" id="gameFeedback">Можно произнести варианты вслух</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else if(kind==='letter'){
         const vowels=shuffle([...new Set([task.letter,...shuffle(['а','о','е','и','я']).filter(x=>x!==task.letter).slice(0,3)])]);
-        html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b>${picTag(task.check,'check-pic')}</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
+        html=`<div class="game-content"><span class="task-tag">Вставь букву</span><div class="game-prompt">Проверка: <b>${task.check}</b>${picTag(task.check,'check-pic')}</div>${pictureHtml(task.word)}<div class="game-word">${task.word}</div><div class="method-tip">${methodTip(task)}</div><div class="letter-grid">${vowels.map(v=>`<button class="letter-btn" data-value="${v}">${v.toUpperCase()}</button>`).join('')}</div><div class="game-feedback" id="gameFeedback">Какая буква слышится под ударением?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       } else {
         const sides=task.pair.split(' → ');html=`<div class="game-content"><span class="task-tag">Определи способ</span><div class="game-prompt">Как получили проверочное слово?</div><div class="pair-show"><div class="pair-side">${picTag(sides[0],'opt-pic')||pictureHtml(PICTURE_PAIRS[sides[0]])}<div class="pair-word">${sides[0]}</div></div><div class="pair-side"><div class="arr-big">→</div></div><div class="pair-side">${picTag(sides[1],'opt-pic')}<div class="pair-word">${sides[1]}</div></div></div><div class="game-options methods"><button class="game-option" data-value="form">🔁 Изменили форму</button><button class="game-option" data-value="root">🌳 Подобрали однокоренное</button></div><div class="game-feedback" id="gameFeedback">Подумай: это то же слово или новое родственное?</div><button class="next-btn" id="nextTask">Дальше →</button></div>`;
       }
@@ -1108,23 +1122,23 @@
  {t:'root',w:'д_ма́шний',check:'до́м'},{t:'root',w:'л_сто́к',check:'ли́ст'},{t:'root',w:'цв_тно́й',check:'цве́т'}
 ];
 const CHAIN=[
- {w:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й'],why:'Во́ды — форма слова «вода»: под ударением слышим О.'},
- {w:'г_ра́',letter:'о',check:'го́ры',opts:['гори́стый','го́ры','горня́к'],why:'Го́ры — форма слова «гора»: слышим О.'},
- {w:'р_ка́',letter:'е',check:'ре́ки',opts:['речно́й','ре́ки','моря́'],why:'Ре́ки — форма слова «река»: слышим Е.'},
- {w:'з_ма́',letter:'и',check:'зи́мы',opts:['зимо́вка','зи́мы','земля́'],why:'Зи́мы — форма слова «зима»: слышим И.'},
- {w:'п_ля́',letter:'о',check:'по́ле',opts:['поля́на','полёт','по́ле'],why:'По́ле — форма слова «поля»: слышим О.'},
- {w:'с_сна́',letter:'о',check:'со́сны',opts:['сосно́вый','со́сны','сосе́д'],why:'Со́сны — форма слова «сосна»: слышим О.'},
- {w:'л_сно́й',letter:'е',check:'ле́с',opts:['леса́','лиса́','ле́с'],why:'Лес — однокоренное слово: Е под ударением.'},
- {w:'м_рско́й',letter:'о',check:'мо́ре',opts:['мо́ре','моря́к','марка'],why:'Мо́ре — однокоренное слово: слышим О.'},
- {w:'с_до́вник',letter:'а',check:'са́д',opts:['сади́ть','са́д','сады́'],why:'Сад — однокоренное слово: слышим А.'},
- {w:'л_сто́к',letter:'и',check:'ли́ст',opts:['лиса́','листва́','ли́ст'],why:'Лист — однокоренное слово: слышим И.'},
- {w:'д_ждли́вый',letter:'о',check:'до́ждь',opts:['дожди́','до́ждь','жди'],why:'Дождь — однокоренное слово: слышим О.'},
- {w:'цв_тно́й',letter:'е',check:'цве́т',opts:['цве́т','цветы́','свети́ть'],why:'Цвет — однокоренное слово: слышим Е.'},
- {w:'д_ма́шний',letter:'о',check:'до́м',opts:['дома́','дым','до́м'],why:'Дом — однокоренное слово: слышим О.'},
- {w:'п_лево́й',letter:'о',check:'по́ле',opts:['полёт','поля́','по́ле'],why:'По́ле — однокоренное слово: слышим О.'}
+ {w:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й'],why:'Во́ды — форма слова «вода»: под ударением слышим О.',how:'form',full:'вода́'},
+ {w:'г_ра́',letter:'о',check:'го́ры',opts:['гори́стый','го́ры','горня́к'],why:'Го́ры — форма слова «гора»: слышим О.',how:'form',full:'гора́'},
+ {w:'р_ка́',letter:'е',check:'ре́ки',opts:['речно́й','ре́ки','моря́'],why:'Ре́ки — форма слова «река»: слышим Е.',how:'form',full:'река́'},
+ {w:'з_ма́',letter:'и',check:'зи́мы',opts:['зимо́вка','зи́мы','земля́'],why:'Зи́мы — форма слова «зима»: слышим И.',how:'form',full:'зима́'},
+ {w:'п_ля́',letter:'о',check:'по́ле',opts:['поля́на','полёт','по́ле'],why:'По́ле — форма слова «поля»: слышим О.',how:'form',full:'поля́'},
+ {w:'с_сна́',letter:'о',check:'со́сны',opts:['сосно́вый','со́сны','сосе́д'],why:'Со́сны — форма слова «сосна»: слышим О.',how:'form',full:'сосна́'},
+ {w:'л_сно́й',letter:'е',check:'ле́с',opts:['леса́','лиса́','ле́с'],why:'Лес — однокоренное слово: Е под ударением.',how:'root',full:'лесно́й'},
+ {w:'м_рско́й',letter:'о',check:'мо́ре',opts:['мо́ре','моря́к','марка'],why:'Мо́ре — однокоренное слово: слышим О.',how:'root',full:'морско́й'},
+ {w:'с_до́вник',letter:'а',check:'са́д',opts:['сади́ть','са́д','сады́'],why:'Сад — однокоренное слово: слышим А.',how:'root',full:'садо́вник'},
+ {w:'л_сто́к',letter:'и',check:'ли́ст',opts:['лиса́','листва́','ли́ст'],why:'Лист — однокоренное слово: слышим И.',how:'root',full:'листо́к'},
+ {w:'д_ждли́вый',letter:'о',check:'до́ждь',opts:['дожди́','до́ждь','жди'],why:'Дождь — однокоренное слово: слышим О.',how:'root',full:'дождли́вый'},
+ {w:'цв_тно́й',letter:'е',check:'цве́т',opts:['цве́т','цветы́','свети́ть'],why:'Цвет — однокоренное слово: слышим Е.',how:'root',full:'цветно́й'},
+ {w:'д_ма́шний',letter:'о',check:'до́м',opts:['дома́','дым','до́м'],why:'Дом — однокоренное слово: слышим О.',how:'root',full:'дома́шний'},
+ {w:'п_лево́й',letter:'о',check:'по́ле',opts:['полёт','поля́','по́ле'],why:'По́ле — однокоренное слово: слышим О.',how:'root',full:'полево́й'}
 ];
 EXTRA_PRACTICE.forEach(t=>CHAIN.push({w:t.word,letter:t.letter,check:t.check,
-  opts:[t.check,t.other,t.distractor],why:t.check+' — форма слова «'+t.full+'»: под ударением '+t.letter.toUpperCase()+'.'}));
+  opts:[t.check,t.other,t.distractor],how:'form',full:t.full,why:t.check+' — форма слова «'+t.full+'»: под ударением '+t.letter.toUpperCase()+'.'}));
 const ERRS=[
  {say:'Проверяю слово <b>в_да́</b>. Изменяю форму: <b>воды́</b>. Слышу Ы… значит, пишу <b>Ы</b>?',q:'Что не так с проверкой робота?',
   opts:['Под ударением формы оказалась Ы, а проверять надо было О — нужна форма во́ды','Робот выбрал не родственное слово','Всё верно, так и пишем'],ok:0,
@@ -1138,14 +1152,14 @@ const ERRS=[
 ];
 const RYAD='р'+String.fromCharCode(0x44F,0x301)+'д';
 const FINAL=[
- {w:'с_ды́',letter:'а',check:'са́д',opts:['са́д','сажа́','сказка́'],why:'Сад — форма: слышим А.'},
- {w:'сл_ды́',letter:'е',check:'сле́д',opts:['сле́д','сли́вы','сло́во'],why:'След — форма: слышим Е.'},
- {w:'гр_бы́',letter:'и',check:'гри́б',opts:['гри́б','гра́чи','гроздь'],why:'Гриб — форма: слышим И.'},
- {w:'м_сты́',letter:'о',check:'мо́ст',opts:['мо́ст','моро́с','мыло́'],why:'Мост — форма: слышим О.'},
- {w:'р_ды́',letter:'я',check:RYAD,opts:[RYAD,'ры́ба','раз'],why:'Ряд — форма: слышим Я.'},
- {w:'м_ря́',letter:'о',check:'мо́ре',opts:['мо́ре','моро́с','мёд'],why:'Мо́ре — форма: слышим О.'},
- {w:'_кно́',letter:'о',check:'о́кна',opts:['о́кна','овраг','осина́'],why:'О́кна — форма: слышим О.'},
- {w:'х_лми́стый',letter:'о',check:'хо́лм',opts:['хо́лм','хлопок','холод'],why:'Холм — однокоренное: слышим О.'}
+ {w:'с_ды́',letter:'а',check:'са́д',opts:['са́д','сажа́','сказка́'],why:'Сад — форма: слышим А.',how:'form',full:'сад'},
+ {w:'сл_ды́',letter:'е',check:'сле́д',opts:['сле́д','сли́вы','сло́во'],why:'След — форма: слышим Е.',how:'form',full:'следы́'},
+ {w:'гр_бы́',letter:'и',check:'гри́б',opts:['гри́б','гра́чи','гроздь'],why:'Гриб — форма: слышим И.',how:'form',full:'грибы́'},
+ {w:'м_сты́',letter:'о',check:'мо́ст',opts:['мо́ст','моро́с','мыло́'],why:'Мост — форма: слышим О.',how:'form',full:'мосты́'},
+ {w:'р_ды́',letter:'я',check:RYAD,opts:[RYAD,'ры́ба','раз'],why:'Ряд — форма: слышим Я.',how:'form',full:'ряды́'},
+ {w:'м_ря́',letter:'о',check:'мо́ре',opts:['мо́ре','моро́с','мёд'],why:'Мо́ре — форма: слышим О.',how:'form',full:'моря́'},
+ {w:'_кно́',letter:'о',check:'о́кна',opts:['о́кна','овраг','осина́'],why:'О́кна — форма: слышим О.',how:'form',full:'окна́'},
+ {w:'х_лми́стый',letter:'о',check:'хо́лм',opts:['хо́лм','хлопок','холод'],why:'Холм — однокоренное: слышим О.',how:'root',full:'холмистый'}
 ];
     function stressedVowel(w){for(let i=0;i<w.length;i++)if(w[i]==='\u0301')return w[i-1];return ''}
 
@@ -1221,6 +1235,7 @@ const FINAL=[
       $('#chainCount').textContent='Цепочка '+(ci+1)+' из '+chain.length;
       $('#chainPicture').innerHTML=pictureHtml(t.w);
       $('#chainWord').innerHTML=wordHtml(t.w);
+      $('#chainMethod').innerHTML=t.how?methodTip(t):'';
       chainSlots(null);
       $('#chainOpts').innerHTML=shuffle(t.opts).map(o=>optBtn(o,'data-v')).join('');
       $('#chainFb').className='game-feedback';$('#chainFb').textContent='Можно произнести варианты вслух';
@@ -1293,6 +1308,7 @@ const FINAL=[
       $('#finalCount').textContent='Слово '+(fi+1)+' из '+fin.length;
       $('#finalPicture').innerHTML=pictureHtml(t.w);
       $('#finalWord').innerHTML=wordHtml(t.w);
+      $('#finalMethod').innerHTML=t.how?methodTip(t):'';
       $('#finalOpts').innerHTML=shuffle(t.opts).map(o=>optBtn(o,'data-v')).join('');
       $('#finalFb').className='game-feedback';$('#finalFb').textContent='';$('#finalNext').classList.remove('show');
     }
@@ -1334,12 +1350,17 @@ const FINAL=[
     $('#chainSpeak').addEventListener('click',()=>{const t=chain[ci];if(t)speak('Проверочное слово: '+t.check);});
     /* Короткое дело: очередь сложных слов хранит только идентификаторы заданий. */
     const CASE_TASKS=[
-      {id:'voda',word:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й']},
-      {id:'les',word:'л_сно́й',letter:'е',check:'ле́с',opts:['леса́','лиса́','ле́с']},
-      {id:'zima',word:'з_ма́',letter:'и',check:'зи́мы',opts:['зимо́вка','зи́мы','земля́']},
-      {id:'more',word:'м_рско́й',letter:'о',check:'мо́ре',opts:['мо́ре','моря́к','марка']},
-      {id:'list',word:'л_сто́к',letter:'и',check:'ли́ст',opts:['лиса́','листва́','ли́ст']}
+      {id:'voda',word:'в_да́',letter:'о',check:'во́ды',opts:['во́ды','води́ца','водяно́й'],how:'form',full:'вода́'},
+      {id:'les',word:'л_сно́й',letter:'е',check:'ле́с',opts:['леса́','лиса́','ле́с'],how:'root',full:'лесно́й'},
+      {id:'zima',word:'з_ма́',letter:'и',check:'зи́мы',opts:['зимо́вка','зи́мы','земля́'],how:'form',full:'зима́'},
+      {id:'more',word:'м_рско́й',letter:'о',check:'мо́ре',opts:['мо́ре','моря́к','марка'],how:'root',full:'морско́й'},
+      {id:'list',word:'л_сто́к',letter:'и',check:'ли́ст',opts:['лиса́','листва́','ли́ст'],how:'root',full:'листо́к'}
     ];
+    function methodTip(t){
+      const full=t.full||t.word||'';
+      if(t.how==='root'||t.method==='однокоренное слово') return '💡 Ищи <b>однокоренное</b> слово к «'+full+'»: общий смысл и общий корень.';
+      return '💡 Ищи <b>другую форму</b> того же слова «'+full+'»: меняется число или падеж, а гласная — та же.';
+    }
     function recordReview(word){
       const task=CASE_TASKS.find(t=>t.word===word);
       if(task&&!progress.review.includes(task.id)){progress.review.push(task.id);save();caseUpdateReview();}
@@ -1361,6 +1382,7 @@ const FINAL=[
       $('#caseCount').textContent=(caseReview?'Повторение · ':'Дело · ')+(caseIndex+1)+' / '+caseItems.length;
       $('#casePicture').innerHTML=pictureHtml(t.word);
       $('#caseWord').textContent=t.word;$('#caseNext').hidden=true;$('#caseHint').hidden=false;
+      $('#caseMethod').innerHTML=methodTip(t);
       caseStageRender();
     }
     function caseStageRender(){
@@ -1384,13 +1406,16 @@ const FINAL=[
       if(!caseErrors)caseFirst++;
       if(caseReview && !caseErrors)progress.review=progress.review.filter(id=>id!==t.id);
       save();collectWord(t.word.replace('_',t.letter),t.check,'дело');caseStage=3;
-      $('#caseWord').textContent=t.word.replace('_',t.letter);$('#casePrompt').textContent='Улика найдена!';
+      $('#caseWord').textContent=t.word.replace('_',t.letter);$('#casePrompt').textContent='Улика найдена!';$('#caseMethod').innerHTML='';
       $('#caseOptions').innerHTML='';$('#caseFeedback').textContent=t.word.replace('_',t.letter)+' → '+t.check+' → пишем '+t.letter.toUpperCase()+'.';
       $('#caseHint').hidden=true;$('#caseNext').hidden=false;
     });
     $('#caseHint').addEventListener('click',()=>{
       const t=caseItems[caseIndex];caseErrors=true;if(!progress.review.includes(t.id))progress.review.push(t.id);save();
-      const hints=[['Найди слово с тем же корнем и смыслом.','Нужная гласная должна быть под ударением: '+t.check+'.'],['Произнеси слово целиком. Какой слог звучит сильнее?','Ударная гласная: '+stressedVowel(t.check).toUpperCase()+'.'],['Вспомни, какую гласную выделил фонарик.','Вставь букву '+t.letter.toUpperCase()+'.']];
+      const methodHint=t.how==='form'
+        ?'«'+t.full+'» — то же слово в другой форме (например, одно → много). Правильная проверка близка по смыслу и по звучанию.'
+        :'«'+t.full+'» — новое слово с тем же корнем. Проверка — родственник с общим смыслом.';
+      const hints=[[methodHint,'Нужная гласная должна быть под ударением: '+t.check+'.'],['Произнеси слово целиком. Какой слог звучит сильнее?','Ударная гласная: '+stressedVowel(t.check).toUpperCase()+'.'],['Вспомни, какую гласную выделил фонарик.','Вставь букву '+t.letter.toUpperCase()+'.']];
       $('#caseFeedback').textContent=hints[caseStage][Math.min(caseHintLevel++,1)];
     });
     $('#caseNext').addEventListener('click',()=>{
